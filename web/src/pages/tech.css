@@ -1,0 +1,26 @@
+/* Chép từ tools/tech.html (22/11/2026), mọi selector thêm tiền tố .pg-tech để không đè trang khác. */
+.pg-tech{--bg:var(--v-bg);--panel:var(--v-panel);--line:var(--v-line);--text:var(--v-text);--muted:var(--v-muted);--accent:var(--v-lime)}
+  .pg-tech *{box-sizing:border-box}
+  .pg-tech{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Be Vietnam Pro","Segoe UI",sans-serif}
+  .pg-tech header{position:sticky;top:0;z-index:5;background:color-mix(in srgb, var(--v-bg) 94%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 28px}
+  .pg-tech h1{font-size:20px;margin:0;letter-spacing:-.02em} .pg-tech h1 b{color:var(--accent)}
+  .pg-tech .meta{color:var(--muted);font-size:12.5px}
+  .pg-tech main{padding:8px 28px 70px;max-width:1240px}
+  .pg-tech .tnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .pg-tech .tnav a{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:none}
+  .pg-tech .tnav a:hover{color:var(--text);border-color:var(--v-line2)}
+  .pg-tech .tnav input{margin-left:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font:inherit;min-width:240px}
+  .pg-tech section{margin-top:30px;scroll-margin-top:110px}
+  .pg-tech section>h2{font-size:17px;margin:0 0 2px} .pg-tech section>p{margin:0 0 4px}
+  .pg-tech .tg{margin-top:18px}.pg-tech .tg h3{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:800}
+  .pg-tech table.cfg{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .pg-tech table.cfg td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:13.5px}
+  .pg-tech table.cfg tr:first-child td{border-top:0}
+  .pg-tech table.cfg td:first-child{width:260px;color:var(--muted)} .pg-tech table.cfg td:last-child{width:230px;text-align:right}
+  .pg-tech code{font:12px ui-monospace,Menlo,monospace;color:var(--v-muted);background:var(--v-bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .pg-tech .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .pg-tech .tc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--text)}
+  .pg-tech .tc:hover{border-color:var(--v-line2)}.pg-tech .tc b{font-size:15px}.pg-tech .tc span{color:var(--muted);font-size:13px;flex:1}.pg-tech .tc small{color:var(--v-dim);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pg-tech .tnote{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:13.5px}.pg-tech .tnote h4{margin:0 0 6px;font-size:14px}.pg-tech .tnote li{margin:3px 0}.pg-tech .tnote ul{margin:0;padding-left:18px}.pg-tech .tnote p{margin:4px 0;color:var(--v-soft)}
+  .pg-tech .empty{background:var(--panel);border:1px dashed var(--v-line2);border-radius:12px;padding:16px;color:var(--muted);margin-top:12px}
+  @media (max-width:760px){.pg-tech table.cfg td:last-child{display:none}.pg-tech table.cfg td:first-child{width:42%}}

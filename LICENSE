@@ -1,0 +1,75 @@
+Growth Engine Personal Use License, version 1.0
+
+Copyright (c) 2026 ThreeAI
+
+This is a source-available license. It is not an open source license as
+defined by the Open Source Initiative.
+
+1. Definitions
+
+"Software" means the source code, documentation, prompts, skills, images,
+music and other files in this repository, except the third-party materials
+described in section 6.
+
+"You" means the individual person exercising rights under this license.
+
+"Personal Use" means use by an individual for their own learning, hobby,
+research or private projects, with no commercial purpose.
+
+"Commercial Use" means any use that is primarily intended for, or directed
+toward, commercial advantage or monetary compensation. It includes, without
+limitation: use by or on behalf of a company, agency or other organization in
+the course of its business; use to deliver paid work to a client; use to
+promote or sell products or services; selling, renting, sublicensing or
+hosting the Software for others, whether or not a fee is charged.
+
+2. Grant
+
+Subject to this license, ThreeAI grants you a worldwide, royalty-free,
+non-exclusive, non-transferable right, ending only under section 5, to:
+
+  a. download, install and run the Software for Personal Use;
+  b. read and modify the Software for Personal Use; and
+  c. share the Software, modified or not, free of charge, for others'
+     Personal Use, provided you follow section 3.
+
+3. Conditions for sharing
+
+Every copy you share must include this license and the copyright notice, must
+be offered under this same license, and must state clearly which files you
+changed if you modified them. You may not remove notices from the Software.
+
+4. No Commercial Use
+
+Commercial Use is not permitted without a separate written license from
+ThreeAI. To request one, open an issue in this repository.
+
+ThreeAI claims no ownership of the content you create with the Software. That
+content remains yours. Creating it as part of a Commercial Use of the Software
+still requires a commercial license.
+
+5. Termination
+
+If you breach this license, your rights end automatically. They are restored
+if you stop the breach within 30 days of learning about it. Nothing in this
+license limits rights you have under law, such as fair use or fair dealing.
+
+6. Third-party materials
+
+Some files, dependencies, AI models and services are licensed by others under
+their own terms. See THIRD_PARTY.md. This license does not restrict rights
+those terms give you, and does not grant rights they withhold.
+
+7. Trademarks
+
+This license grants no right to use the names, logos or marks of ThreeAI or
+of any third party, except as needed to describe the origin of the Software.
+
+8. No warranty and limitation of liability
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, THREEAI IS NOT
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR
+ITS USE, INCLUDING CONTENT PUBLISHED WITH IT, ACCOUNT RESTRICTIONS IMPOSED BY
+PLATFORMS, OR LOSS OF DATA.

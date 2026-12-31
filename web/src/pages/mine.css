@@ -1,0 +1,72 @@
+/* CSS chép từ tools/mine.html (22/11/2026), mọi selector có tiền tố .pg-mine để không đè trang khác. */
+.pg-mine{--bg:var(--v-bg);--panel:var(--v-panel);--panel2:var(--v-panel2);--line:var(--v-line);--text:var(--v-text);--muted:var(--v-muted);--acc:var(--v-lime);--yt:#e60023;--fb:#1877f2;--up:var(--v-ok);--dn:var(--v-bad)}
+.pg-mine, .pg-mine *{box-sizing:border-box}.pg-mine{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Be Vietnam Pro","Segoe UI",sans-serif}
+.pg-mine button,.pg-mine input,.pg-mine textarea,.pg-mine select{font:inherit;color:inherit}
+.pg-mine header{position:sticky;top:0;z-index:5;background:color-mix(in srgb, var(--v-bg) 92%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 24px 0}
+.pg-mine .hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pg-mine h1{font-size:19px;margin:0}.pg-mine .meta{color:var(--muted);font-size:12.5px}
+.pg-mine .tabs{display:flex;gap:4px;margin-top:10px}
+.pg-mine .tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:8px 12px;font-weight:700;font-size:13.5px;cursor:pointer}
+.pg-mine .tab:hover{color:var(--text)}.pg-mine .tab.on{color:var(--text);border-bottom-color:var(--acc)}
+.pg-mine .tab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:6px;vertical-align:1px}
+.pg-mine main{padding:20px 24px 90px;max-width:1280px}
+.pg-mine .btn{background:var(--acc);color:var(--v-ink);border:0;border-radius:9px;padding:8px 13px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.pg-mine .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}.pg-mine .btn.ghost:hover{border-color:var(--v-line2)}.pg-mine .btn:disabled{opacity:.55;cursor:default}
+.pg-mine .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pg-mine h2{font-size:15px;margin:0 0 2px}.pg-mine h3{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:800}
+.pg-mine .pf{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;border-radius:5px;padding:1px 6px;color:#fff;min-width:24px}.pg-mine .pf.yt{background:var(--yt)}.pg-mine .pf.fb{background:var(--fb)}
+.pg-mine .up{color:var(--up)}.pg-mine .dn{color:var(--dn)}
+/* chọn kênh */
+.pg-mine .chans{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:18px}
+.pg-mine .chan{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;position:relative;transition:border-color .12s}
+.pg-mine .chan:hover{border-color:var(--v-line2)}.pg-mine .chan.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.pg-mine .chan .nm{font-weight:800;font-size:13.5px;margin:7px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-mine .chan .big{font-size:24px;font-weight:800;line-height:1.15}.pg-mine .chan .big small{font-size:12px;font-weight:700;margin-left:6px}
+.pg-mine .chan.add{border-style:dashed;color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:700;min-height:106px}
+.pg-mine .chan .warn{position:absolute;top:12px;right:12px;font-size:11px;color:var(--dn);font-weight:700}
+/* mục tiêu */
+.pg-mine .goal{display:flex;gap:14px;align-items:center;margin-bottom:18px;padding:14px 18px}
+.pg-mine .bar{flex:1;height:8px;border-radius:5px;background:var(--bg);overflow:hidden}.pg-mine .bar i{display:block;height:100%;background:var(--acc);border-radius:5px}
+/* số liệu */
+.pg-mine .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pg-mine .tile{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 13px}.pg-mine .tile b{display:block;font-size:21px;line-height:1.25}.pg-mine .tile span{color:var(--muted);font-size:11.5px}
+.pg-mine .tile em{font-style:normal;font-size:11.5px;font-weight:700;margin-left:4px}
+.pg-mine .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media (max-width:980px){.pg-mine .cols{grid-template-columns:1fr}.pg-mine .tiles{grid-template-columns:repeat(2,1fr)}}
+.pg-mine .ins{list-style:none;margin:0;padding:0}.pg-mine .ins li{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.pg-mine .ins li:last-child{border:0}
+.pg-mine .ins i{font-style:normal;flex:none;width:18px;text-align:center}
+.pg-mine svg.sp{display:block;width:100%;height:110px}
+.pg-mine .tops{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media (max-width:760px){.pg-mine .tops{grid-template-columns:1fr}}
+.pg-mine .top{display:block;background:var(--bg);border:1px solid var(--line);border-radius:11px;overflow:hidden;text-decoration:none;color:var(--text)}.pg-mine .top:hover{border-color:var(--v-line2)}
+.pg-mine .top .im{aspect-ratio:16/9;background:#000 center/cover no-repeat;position:relative}.pg-mine .top .x{position:absolute;left:8px;top:8px;background:var(--v-warn);color:var(--v-ink);font-weight:800;font-size:11.5px;border-radius:6px;padding:1px 7px}
+.pg-mine .top .tt{padding:9px 11px;font-size:12.5px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:48px}
+.pg-mine .top .mm{padding:0 11px 10px;color:var(--muted);font-size:11.5px}
+/* danh sách */
+.pg-mine .tool{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 12px}
+.pg-mine .chip{background:transparent;border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}.pg-mine .chip.on{background:var(--acc);border-color:var(--acc);color:var(--v-ink)}.pg-mine .chip b{font-weight:600;opacity:.7;margin-left:4px}
+.pg-mine .tool select,.pg-mine .tool input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px}.pg-mine .tool input{width:200px}.pg-mine .tool input:focus{outline:none;border-color:var(--acc)}
+.pg-mine .list{border-top:1px solid var(--line)}
+.pg-mine .it{display:grid;grid-template-columns:96px minmax(0,1fr) 92px 130px 70px 104px;gap:12px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.pg-mine .it:hover{background:var(--panel2)}.pg-mine .it.h{padding:6px 4px;color:var(--muted);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:800}.pg-mine .it.h:hover{background:none}.pg-mine .it.h span{white-space:nowrap}
+.pg-mine .it .im{width:96px;height:54px;border-radius:7px;background:#000 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px}
+.pg-mine .it .tt{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pg-mine .it .sb{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.pg-mine .it .n{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.pg-mine .k{font-size:10px;font-weight:800;border-radius:5px;padding:1px 6px;background:var(--v-panel2);color:var(--muted);margin-right:5px}.pg-mine .k.short{background:var(--v-bad-bg);color:var(--v-pink)}.pg-mine .k.reel{background:var(--v-panel2);color:var(--v-sky)}.pg-mine .k.post{background:var(--v-line);color:var(--v-ok)}
+.pg-mine .ob{display:inline-block;width:38px;height:5px;border-radius:3px;background:var(--bg);vertical-align:2px;margin-right:6px;overflow:hidden}.pg-mine .ob i{display:block;height:100%;background:var(--muted)}.pg-mine .hot .ob i{background:var(--v-warn)}.pg-mine .hot{color:var(--v-warn);font-weight:800}
+@media (max-width:860px){.pg-mine .it{grid-template-columns:72px minmax(0,1fr) 80px}.pg-mine .it .c4,.pg-mine .it .c5,.pg-mine .it .c6{display:none}.pg-mine .it .im{width:72px;height:41px}}
+.pg-mine .rv{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) 70px;gap:10px;align-items:center;padding:5px 0;font-size:12.5px}
+.pg-mine .rv .b{height:9px;border-radius:5px;background:var(--bg);overflow:hidden}.pg-mine .rv .b i{display:block;height:100%;background:var(--v-line2);border-radius:5px}.pg-mine .rv.me .b i{background:var(--acc)}.pg-mine .rv.me{font-weight:800}
+.pg-mine .empty{color:var(--muted);text-align:center;padding:34px 16px}
+/* hồ sơ */
+.pg-mine .prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}@media (max-width:980px){.pg-mine .prof{grid-template-columns:1fr}}
+.pg-mine .hint{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.pg-mine label{display:block;font-size:12.5px;font-weight:700;margin:14px 0 5px}.pg-mine label span{color:var(--muted);font-weight:400}
+.pg-mine textarea,.pg-mine .in{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13.5px;resize:vertical}.pg-mine textarea:focus,.pg-mine .in:focus{outline:none;border-color:var(--acc)}
+.pg-mine .crow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pg-mine .crow .g{flex:1;min-width:0}.pg-mine .crow .g b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-mine .crow .g small{color:var(--muted);font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-mine .xb{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;padding:4px 8px;border-radius:6px}.pg-mine .xb:hover{color:var(--dn);background:var(--bg)}
+.pg-mine .addrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.pg-mine .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:none}
+.pg-mine .seg button{background:transparent;border:0;color:var(--muted);padding:7px 11px;font-size:12.5px;font-weight:700;cursor:pointer}.pg-mine .seg button.on{background:var(--panel2);color:var(--text)}
+.pg-mine .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pg-mine .pill{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12px;margin:6px 6px 0 0}
+@keyframes spin{to{transform:rotate(360deg)}}.pg-mine .spin{display:inline-block;animation:spin 1s linear infinite}

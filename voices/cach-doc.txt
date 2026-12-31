@@ -1,0 +1,11 @@
+# Cách đọc chữ tiếng Anh / viết tắt cho máy đọc OmniVoice (áp dụng cho mọi giọng, mọi dự án).
+# Mỗi dòng:  chữ trong lời  =  cách viết để máy đọc đúng.   Không phân biệt hoa thường. Sửa xong là có hiệu lực ở lần đọc kế tiếp.
+# Chỉ thêm dòng đã nghe thử thấy đúng. Chữ nào viết kiểu gì máy cũng sai thì thu mẫu vào voices/<giọng>/thu-am/.
+ChatGPT = Chát Di Pi Ti
+GPT = G P T
+Fine-tune = Fine tune
+LLMs = Eo Eo Em
+LLM = Eo Eo Em
+Agents = Ei zầnt
+Agent = Ei zầnt
+Gemini = Giê mi nai

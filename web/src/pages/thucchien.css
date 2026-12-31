@@ -1,0 +1,33 @@
+/* Thực chiến (17/12/2026): danh sách buổi bên trái, xem + chọn đoạn + duyệt bên phải */
+.pg-thucchien { padding: 16px 20px 40px; color: var(--text); }
+.pg-thucchien header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 14px; }
+.pg-thucchien h1 { font: 800 20px/1.2 var(--display); margin: 0; }
+.pg-thucchien header p, .pg-thucchien .mute { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.pg-thucchien .sw { display: flex; gap: 7px; align-items: center; font-size: 13px; cursor: pointer; }
+.pg-thucchien input[type=checkbox] { accent-color: var(--lime); width: 16px; height: 16px; flex: none; }
+.pg-thucchien .nil { padding: 60px 20px; text-align: center; color: var(--muted); }
+.pg-thucchien .live { border: 1px solid var(--v-bad); border-radius: 10px; padding: 9px 14px; margin-bottom: 12px; font-size: 14px; }
+.pg-thucchien .body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: start; }
+.pg-thucchien nav { display: flex; flex-direction: column; gap: 6px; }
+.pg-thucchien nav button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--text); font: inherit; cursor: pointer; }
+.pg-thucchien nav button.on { border-color: var(--lime); }
+.pg-thucchien nav b { font-size: 13.5px; line-height: 1.35; } .pg-thucchien nav small, .pg-thucchien h3 small, .pg-thucchien .ks small { font-size: 12px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pg-thucchien nav i { font-style: normal; font-size: 12px; color: var(--accent); } .pg-thucchien nav i.ok { color: var(--you); } .pg-thucchien nav i.loi { color: var(--v-bad); } .pg-thucchien nav i.thu { color: var(--dim); }
+.pg-thucchien .main h2 { font-size: 18px; margin: 4px 0 10px; }
+.pg-thucchien .main h3 { font-size: 14px; margin: 0 0 8px; } .pg-thucchien .main h3 small { margin-left: 6px; }
+.pg-thucchien .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; }
+.pg-thucchien video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; display: block; }
+.pg-thucchien .ti { width: 100%; box-sizing: border-box; margin-top: 10px; background: none; border: 1px solid transparent; border-radius: 8px; padding: 5px 8px; margin-left: -8px; color: var(--text); font: 700 18px/1.3 inherit; font-family: inherit; }
+.pg-thucchien .ti:hover, .pg-thucchien .ti:focus { border-color: var(--line); outline: none; background: var(--panel); }
+.pg-thucchien .chs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.pg-thucchien .chs button { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; } .pg-thucchien .chs b { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pg-thucchien details { font-size: 13.5px; line-height: 1.5; } .pg-thucchien summary { cursor: pointer; }
+.pg-thucchien .ks { display: flex; flex-direction: column; gap: 2px; max-height: 340px; overflow: auto; margin-bottom: 18px; }
+.pg-thucchien .ks label { display: flex; align-items: center; gap: 8px; padding: 5px 4px; font-size: 13.5px; cursor: pointer; border-radius: 6px; } .pg-thucchien .ks label:hover { background: var(--panel); } .pg-thucchien .ks span { flex: 1; } .pg-thucchien .ks .off span { color: var(--dim); text-decoration: line-through; }
+.pg-thucchien textarea { width: 100%; box-sizing: border-box; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: var(--text); padding: 8px 10px; font: inherit; font-size: 13.5px; line-height: 1.5; resize: vertical; }
+.pg-thucchien .bt { display: flex; gap: 8px; margin-top: 14px; }
+.pg-thucchien .btn { background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 9px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; } .pg-thucchien .btn.pri { background: var(--lime); border-color: var(--lime); color: var(--v-ink); } .pg-thucchien .btn:disabled { opacity: .5; cursor: default; }
+.pg-thucchien .err { color: var(--v-bad); font-size: 14px; }
+.pg-thucchien .steps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 10px; } .pg-thucchien .steps li { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; color: var(--dim); } .pg-thucchien .steps .done { color: var(--you); } .pg-thucchien .steps .now { color: var(--text); border-color: var(--lime); }
+@media (max-width: 1150px) { .pg-thucchien .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .pg-thucchien .body { grid-template-columns: minmax(0, 1fr); } .pg-thucchien { padding: 12px 14px 90px; } }

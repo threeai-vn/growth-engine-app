@@ -1,0 +1,39 @@
+/* Trang chủ + trang khoá: kết nối AI (21/12/2026) */
+.ai-home{max-width:1040px;margin:0 auto;padding:clamp(28px,9vh,96px) 28px 60px}
+.ai-home.lock{min-height:100vh;padding-top:clamp(40px,20vh,200px)}
+.ai-home h1{margin:0;font:800 clamp(26px,3.4vw,38px)/1.15 var(--display);letter-spacing:-.03em;text-wrap:balance}
+.ai-home .ai-sub{margin:12px 0 0;max-width:62ch;color:var(--v-soft);font-size:15px}
+.ai-home .ai-h{margin:44px 0 0;font-size:15px;font-weight:600;color:var(--v-soft)}
+.ai-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:28px}
+.ai-c:only-child{max-width:420px}
+.ai-h+.ai-g{margin-top:12px}
+.ai-c{display:flex;flex-direction:column;gap:12px;min-height:196px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.ai-c.on{border-color:color-mix(in srgb, var(--v-lime) 45%, transparent)}
+.ai-c header{display:flex;align-items:center;gap:12px}
+.ai-c header img{width:30px;height:30px}
+.ai-c h2{margin:0;font:700 18px/1.2 var(--display);letter-spacing:-.02em}
+.ai-c small{color:var(--v-soft);font-size:12.5px}
+.ai-c p{margin:0;color:var(--v-soft);font-size:14px;overflow-wrap:anywhere}
+.ai-c p.ai-err{color:var(--v-bad)}
+.ai-c a{color:var(--v-text);text-underline-offset:3px}
+.ai-st{margin-left:auto;padding:3px 10px;border-radius:999px;background:var(--lime);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap}
+.ai-c footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:auto;font-size:13.5px}
+.ai-c form{display:flex;gap:8px}
+.ai-c input{flex:1;min-width:0;padding:9px 11px;background:var(--bg);color:var(--text);border:1px solid var(--v-line2);border-radius:9px;font:inherit}
+.ai-c input::placeholder,.ai-ask textarea::placeholder{color:var(--v-muted)}
+.ai-b{min-height:40px;padding:0 16px;border:1px solid transparent;border-radius:9px;background:var(--vi);color:#fff;font:600 14px/1 var(--font);cursor:pointer;white-space:nowrap}
+.ai-b:hover{background:var(--v-vi2)}
+.ai-b:disabled{opacity:.5;cursor:default}
+.ai-b.g{background:none;border-color:var(--v-line2);color:var(--v-soft)}.ai-b.g:hover{border-color:var(--v-line2);color:#fff}
+.ai-b.g.bad{border-color:var(--v-bad);color:var(--v-bad)}
+.ai-ask{display:flex;flex-direction:column;margin-top:22px;padding:12px;background:var(--panel);border:1px solid var(--v-line2);border-radius:14px}
+.ai-ask:focus-within{border-color:var(--v-vi2)}
+.ai-ask textarea{width:100%;padding:6px 8px;background:none;border:0;outline:0;resize:vertical;color:var(--text);font:16px/1.5 var(--font)}
+.ai-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+.ai-load{display:grid;place-items:center;min-height:100vh;color:var(--v-soft)}
+.ai-c .nw{white-space:nowrap}
+#rr-side .ai-row{width:100%}
+#rr-side .ai-row img{width:18px;height:18px;opacity:.75}
+#rr-side .ai-row i{margin-left:auto;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.55)}
+@media (max-width:860px){.ai-home,.ai-home.lock{padding:32px 16px 96px}}

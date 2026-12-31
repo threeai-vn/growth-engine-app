@@ -1,0 +1,40 @@
+/* Thanh công cụ dùng chung (shell/Bar.jsx). Lặp .gb.gb để thắng luật "header" và "select" cũ của từng trang. */
+header.gb.gb{position:sticky;top:0;z-index:20;padding:0 20px;background:var(--v-bg);border-bottom:1px solid var(--v-line);backdrop-filter:none;font:13px/1 var(--font);color:var(--v-text)}
+.gb *{box-sizing:border-box}
+.gb-t{display:flex;align-items:center;gap:8px;min-height:52px}
+.gb button,.gb a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+.gb i{font-style:normal;font-variant-numeric:tabular-nums}
+.gb .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gb :is(button,a,select,input):focus-visible{outline:2px solid var(--v-lime);outline-offset:1px}
+.gb-seg{position:relative;display:flex;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;background:var(--v-panel);border-radius:9px;padding:3px;margin-right:auto}
+.gb-seg::-webkit-scrollbar{display:none}
+.gb-seg button{display:flex;align-items:center;gap:6px;flex:none;height:30px;padding:0 10px;border:0;border-radius:7px;background:none;color:var(--v-muted);font-weight:600;white-space:nowrap}
+.gb-seg button:hover{color:var(--v-text)}
+.gb-seg button[aria-pressed=true]{background:var(--v-line);color:var(--v-text)}
+.gb-seg i{font-weight:500;opacity:.75}.gb-seg i.todo{color:var(--v-lime);opacity:1;font-weight:700}
+.gb-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:36px;padding:0 11px;border:0;border-radius:9px;background:var(--v-panel);color:var(--v-text);font-weight:600;white-space:nowrap}
+.gb-b:hover,.gb-b[aria-expanded=true]{background:var(--v-panel2)}.gb-b i{color:var(--v-muted);font-weight:500}.gb-b:disabled{opacity:.45;cursor:default}
+.gb .gb-b.main{background:var(--v-lime);color:var(--v-ink)}.gb .gb-b.main:hover{filter:brightness(1.06)}
+.gb-loc{position:relative;flex:none}.gb-loc>.gb-b .ic{width:12px;height:12px;transform:rotate(90deg);opacity:.6}
+.gb.gb .gb-q{display:flex;align-items:center;gap:7px;flex:0 1 200px;min-width:110px;height:36px;padding:0 10px;border-radius:9px;background:var(--v-panel);color:var(--v-muted)}
+.gb.gb .gb-q:focus-within{outline:2px solid var(--v-lime)}
+.gb.gb .gb-q input{flex:1;min-width:0;width:100%;max-width:none;height:100%;margin:0;padding:0;border:0;outline:0;background:none;color:var(--v-text);font:inherit;order:0}
+.gb-x{position:fixed;inset:0;z-index:29}
+.gb-p{position:absolute;right:0;top:44px;z-index:30;width:300px;max-width:calc(100vw - 24px);display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--v-panel);border:1px solid var(--v-line2);border-radius:12px;box-shadow:0 16px 40px #000a}
+.gb-r{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:10px;color:var(--v-muted)}
+.gb.gb .gb-r select{width:100%;min-width:0;height:36px;padding:0 8px;border:1px solid var(--v-line);border-radius:8px;background:var(--v-bg);color:var(--v-text);font:inherit;text-overflow:ellipsis}
+.gb-k{display:flex;align-items:center;gap:9px;min-height:30px;cursor:pointer}.gb.gb .gb-k input{width:16px;height:16px;margin:0;accent-color:var(--v-lime)}
+.gb-re{align-self:flex-start;height:30px;padding:0;border:0;background:none;color:var(--v-lime)!important}
+.gb-s{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 0 10px;color:var(--v-muted)}
+.gb-s .gb-b{height:32px}.gb-s .gap{flex:1}
+.gb-chip{display:inline-flex;align-items:center;gap:7px;max-width:260px;height:32px;padding:0 10px;border:1px solid var(--v-line2);border-radius:8px;background:none;color:var(--v-text)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gb-chip span{color:var(--v-muted);font-size:15px}.gb-chip:hover{background:var(--v-panel2)}
+@media (max-width:860px){
+  header.gb.gb{padding:0 12px}
+  .gb-t{flex-wrap:wrap;padding:8px 0}
+  .gb-seg{flex:1 0 100%;margin:0}.gb-seg button{height:36px}
+  .gb.gb .gb-q{flex:1 1 60px;min-width:60px}.gb-t{gap:6px}.gb-t .gb-b{padding:0 9px}
+  .gb-t .gb-b.main:has(>.ic){width:36px;padding:0;gap:0;font-size:0}
+  .gb-loc{position:static}.gb-p{left:12px;right:12px;top:auto;margin-top:6px;width:auto}
+}
+.gb-p>.gb-b{background:var(--v-panel2)}.gb-p>.gb-b:hover{background:var(--v-line)}

@@ -1,0 +1,7 @@
+#!/bin/zsh
+# Growth Engine launcher
+#   ./radar          quét đối thủ rồi mở trang xem
+#   ./radar serve    mở Clone Studio (bóc nội dung → clone → render) tại http://127.0.0.1:8765
+cd "$(dirname "$0")"
+if [[ "$1" == "serve" ]]; then exec .venv/bin/python radar.py "$@"; fi
+.venv/bin/python radar.py "$@" && [[ "$*" != *--help* ]] && open data/index.html

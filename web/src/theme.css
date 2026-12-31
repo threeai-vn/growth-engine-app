@@ -1,0 +1,25 @@
+/* Token giao diện Growth Engine: đổi màu / chữ ở đây là cả app đổi theo. */
+@font-face { font-family: "Lexend"; src: url(/fonts/Lexend.ttf), url(./assets/Lexend.woff2) format("woff2"); font-weight: 100 900; }
+:root {
+  /* Bộ màu: chỉ sửa ở đây. Nền đen trung tính, tím là màu phụ, xanh chanh là màu nhấn (anh chốt 21/12/2026). */
+  --v-deep: #08090b; --v-bg: #0e0f12; --v-panel: #17191e; --v-panel2: #20232a; --v-line: #282b33; --v-line2: #3e424d;
+  --v-text: #eceef2; --v-soft: #c3c7d0; --v-muted: #9a9fab; --v-dim: #858a97;
+  --v-ink: #14112b; --v-vi: #4327d9; --v-vi2: #5a3ff2; --v-vi-t: #b9adff; --v-vi-bg: #221d45; --v-lime: #d4ff4f; --v-lime-bg: #262b16;
+  --v-ok: #6fe3a5; --v-ok-s: #187a4b; --v-ok-bg: #14291f; --v-ok-l: #2a5a41;
+  --v-warn: #ffc15c; --v-warn-bg: #2b2314; --v-warn-l: #6b5226; --v-warn-s: #95540f;
+  --v-bad: #ff8fa0; --v-bad-s: #d02c4c; --v-bad-bg: #2e191e; --v-bad-l: #6e2f3d;
+  --v-pink: #fe86a9; --v-sky: #9de0ff; --v-sky-bg: #16263a; --v-sky-l: #2f5478; --v-sky-s: #2460a8;
+  --bg: var(--v-bg); --panel: var(--v-panel); --panel2: var(--v-panel2); --line: var(--v-line);
+  --text: var(--v-text); --muted: var(--v-muted); --dim: var(--v-dim); --soft: var(--v-soft);
+  --ink: var(--v-ink); --vi: var(--v-vi); --lime: var(--v-lime); --accent: var(--v-lime);
+  --me: var(--v-vi-t); --you: var(--v-ok); --new: var(--v-pink); --ok: var(--v-ok); --bad: var(--v-bad); --warn: var(--v-warn);
+  --font: -apple-system, BlinkMacSystemFont, "Be Vietnam Pro", "Segoe UI", sans-serif;
+  --mono: ui-monospace, Menlo, monospace;
+  --display: "Lexend", var(--font);
+}
+@view-transition { navigation: auto; }
+html, body { background: var(--v-bg); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(--font); overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }

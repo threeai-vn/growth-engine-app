@@ -1,0 +1,20 @@
+/* Nút chọn dự án / AI trong khung chat (shell/Pick.jsx). Menu vẽ thẳng vào body nên không bọc theo trang. */
+.pick{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:220px;height:36px;padding:0 9px 0 8px;border:0;border-radius:10px;background:none;color:var(--v-soft);font:500 13.5px/1 var(--font);cursor:pointer;transition:background .12s}
+.pick:hover,.pick[aria-expanded=true]{background:var(--v-panel2);color:var(--v-text)}
+.pick:focus-visible{outline:2px solid var(--v-lime)}
+.pick>span:not(.rr-av){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
+.pick>.ic:last-child{width:12px;height:12px;flex:none;transform:rotate(90deg);opacity:.6;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:is(.pick,.pick-m,.pg-chat .pj) .rr-av{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:6px;color:#fff;font:900 11px/1 RRLEX,sans-serif}
+.pick-ai{flex:none;width:18px;height:18px;object-fit:contain}
+.pick-no{display:grid;place-items:center;flex:none;width:20px;height:20px}
+.pick-no .ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pick-x{position:fixed;inset:0;z-index:989}
+.pick-m{position:fixed;z-index:990;box-sizing:border-box;min-width:200px;max-width:min(300px,calc(100vw - 16px));overflow:auto;padding:5px;background:var(--v-panel);border:1px solid var(--v-line2);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.pick-m [role=group]+[role=group]{margin-top:5px;padding-top:5px;border-top:1px solid var(--v-line)}
+.pick-m button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:6px 9px;border:0;border-radius:8px;background:none;color:var(--v-text);font:13.5px/1.4 var(--font);text-align:left;cursor:pointer}
+.pick-m button:hover:not(:disabled),.pick-m button:focus-visible{background:var(--v-panel2);outline:none}
+.pick-m button:disabled{cursor:default;color:var(--v-muted)}.pick-m button:disabled .pick-ai{opacity:.45}
+.pick-m button>span:not(.rr-av,.pick-no){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick-m small{color:var(--v-muted);font-size:12px;white-space:nowrap}
+.pick-m .ok{flex:none;width:16px;height:16px;fill:none;stroke:var(--v-lime);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.pick{transition:none}}

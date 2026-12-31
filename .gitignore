@@ -1,0 +1,54 @@
+# Dữ liệu chạy: hàng chờ, phiên chat, video quét, số liệu, phiên đăng nhập. Không bao giờ đưa lên
+data/
+productions/
+
+# Môi trường và thư viện
+.venv/
+.venv-tts/
+.venv-vi/
+__pycache__/
+*.pyc
+node_modules/
+.remotion/
+web/dist/
+remotion/public/
+remotion/out/
+
+# File dựng ra, nặng, tạo lại được
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.info.json
+*.pdf
+raea/*/out/
+raea/*/stills/
+raea/*/media/
+
+# Dự án của người dùng: chỉ dự án mẫu đi theo app
+projects/*
+!projects/README.md
+!projects/kenh-cua-toi/
+projects/kenh-cua-toi/quay/
+projects/kenh-cua-toi/thanh-pham/
+
+# Giọng của người dùng
+voices/*/
+
+# Đi theo app dù thuộc loại bị bỏ qua ở trên
+!web/src/assets/gioi-thieu.mp4
+!remotion/src/thu/media/nhac.m4a
+!remotion/src/chatcut/media/*.m4a
+!resources/live/nhac/*.m4a
+
+# Bản sao lưu, khoá chạy, file của máy
+*.prev
+*.prev.*
+*.prev-*
+*.bak
+*.lock
+**/backup/
+tools/_nhap/
+.DS_Store
+.env
+.env.*

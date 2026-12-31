@@ -1,0 +1,35 @@
+/* Kho hình vẽ (chép từ tools/assets.html, thêm tiền tố .pg-assets). @font-face giữ toàn cục: tên font riêng, không đè trang khác. */
+@font-face{font-family:LEX;src:url(/fonts/Lexend.ttf);font-weight:100 900}
+@font-face{font-family:BVP;src:url(/fonts/BeVietnamPro-Black.ttf);font-weight:900}
+@font-face{font-family:BVPX;src:url(/fonts/BeVietnamPro-ExtraBold.ttf);font-weight:800}
+.pg-assets{--bg:var(--v-bg);--panel:var(--v-panel);--line:var(--v-line);--text:var(--v-text);--muted:var(--v-muted);--accent:var(--v-lime);--hot:var(--v-warn)}
+.pg-assets *{box-sizing:border-box} .pg-assets [hidden]{display:none!important}
+.pg-assets{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Be Vietnam Pro","Segoe UI",sans-serif}
+.pg-assets header{position:sticky;top:0;z-index:5;background:color-mix(in srgb, var(--v-bg) 94%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pg-assets h1{font-size:20px;margin:0;letter-spacing:-.02em} .pg-assets .meta{color:var(--muted);font-size:12px}
+.pg-assets main{padding:18px 20px 80px;display:flex;flex-direction:column;gap:8px;transition:margin-right .2s}
+.pg-assets.side main{margin-right:480px}
+.pg-assets .btn{background:var(--accent);color:var(--v-ink);border:0;border-radius:9px;padding:8px 13px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.pg-assets .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)} .pg-assets .btn.sm{padding:5px 10px;font-size:12px} .pg-assets .btn.danger{color:var(--v-bad);border-color:var(--v-bad-l);background:transparent}
+.pg-assets .btn:focus-visible,.pg-assets .tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pg-assets .lead{color:var(--v-soft);font-size:13px;max-width:900px;margin:0 0 6px}
+.pg-assets h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:700}
+.pg-assets .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pg-assets .tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pg-assets .tile:hover,.pg-assets .tile.on{border-color:var(--accent)}
+.pg-assets .tile canvas{width:100%;aspect-ratio:1;display:block}
+.pg-assets .tile .tx{padding:9px 11px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pg-assets .tile b{font-size:13.5px} .pg-assets .tile code{font:11px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-assets .tile .err{color:var(--v-bad);font-size:11.5px}
+.pg-assets .empty{color:var(--muted);text-align:center;padding:50px 10px;border:1px dashed var(--line);border-radius:14px}
+.pg-assets #pane{position:fixed;right:0;top:0;bottom:0;width:480px;max-width:100vw;z-index:6;background:var(--v-panel);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto;transform:translateX(100%);transition:transform .2s}
+.pg-assets.side #pane{transform:none}
+.pg-assets #pane canvas{width:100%;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);display:block}
+.pg-assets #pane h3{margin:0;font-size:16px;flex:1} .pg-assets .hrow{display:flex;gap:8px;align-items:center}
+.pg-assets label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.pg-assets input,.pg-assets select,.pg-assets textarea{width:100%;background:var(--v-deep);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+.pg-assets textarea{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:150px;resize:vertical}
+.pg-assets .two{display:grid;grid-template-columns:1fr 1fr 90px;gap:8px}
+.pg-assets #msg{font-size:12px;color:var(--muted);min-height:16px} .pg-assets #msg.bad{color:var(--v-bad)}
+.pg-assets .rr-sandbox{position:absolute;left:-99999px;top:0;width:10px;height:10px;border:0;visibility:hidden}
+@media (max-width:1100px){.pg-assets.side main{margin-right:0}}

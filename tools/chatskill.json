@@ -1,0 +1,10 @@
+[
+  {"nhom": "Ý tưởng", "skill": [
+    ["pick-topic", "Chọn đề, đặt tiêu đề", "Đề anh đang phân vân, hoặc để trống để em gợi ý"]]},
+  {"nhom": "Script", "skill": [
+    ["write-script", "Kịch bản video dài", "Đề và chuyện thật muốn kể, hoặc tên kịch bản cần soát"],
+    ["write-short-script", "Kịch bản reel 1 phút", "Một ý, một tin, hoặc kịch bản dài cần tách"]]},
+  {"nhom": "Đăng, đo", "skill": [
+    ["write-caption", "Caption, mô tả, hashtag", "Tên bài hoặc video, và nơi đăng"],
+    ["review-performance", "Soát video đã đăng", "Link hoặc tên video YouTube, thêm CTR nếu có"]]}
+]

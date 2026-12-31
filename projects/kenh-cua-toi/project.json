@@ -1,0 +1,58 @@
+{
+  "id": "kenh-cua-toi",
+  "name": "Kênh của tôi",
+  "desc": "Dự án mẫu để bắt đầu: đổi tên, điền hồ sơ rồi làm bài đầu tiên.",
+  "channel": "Kênh của tôi",
+  "home": "index.html?p=kenh-cua-toi",
+  "data_dir": "data",
+  "competitors": "projects/kenh-cua-toi/competitors.txt",
+  "concept": "Hình vẽ bằng code: nền phẳng, một nhân vật người que kể chuyện, chữ to đọc được khi tắt tiếng. Đổi câu này theo phong cách hình của kênh.",
+  "skills": [
+    "skills/dang-facebook-youtube.md"
+  ],
+  "spec": "spec.md",
+  "film": {
+    "size": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "lib": "lib.js",
+    "rules": "canvas id=\"c\" 1080×1920, <script src=\"../../lib.js\"></script> (đường dẫn tương đối, để xem được trong Growth Engine), font: @font-face{font-family:BVP;src:url(../../fonts/BeVietnamPro-Black.ttf);font-weight:900} và @font-face{font-family:BVPX;src:url(../../fonts/BeVietnamPro-ExtraBold.ttf);font-weight:800}; LỀ AN TOÀN: khi render MP4 máy tự thu khung về 88% vào giữa, nên cứ vẽ kín khung 1080×1920, không tự chừa thêm lề; chỉ cần: chữ, số, mặt nhân vật quan trọng KHÔNG nằm ở góc phải dưới (x > 930 và y > 1000: cột nút của Facebook/YouTube) và không nằm dưới y 1600.",
+    "lib_doc": "Thư viện: đọc {{data}}/lib.js trước. Có sẵn: minh(x,y,sc,pose,ph,rot,opt) (nhân vật chính), vil(x,y,sc,pose,ph,rot,a,t) (nhân vật đối lập), text(s,x,y,size,col,alpha,opt{italic,w,glow,align}), text2(parts,x,y,size,alpha), line, poly, rect, glowDot, clear, vignette, ss/io/lerp/cl, fadeScene; dáng: stand, walk, run, climb, sit, read, type, toast, dance, press, strap, liephone, afraid, fall, post, cheer.",
+    "sfx_kinds": "whoosh, thud, tick, chime, low, pad, rumble, whisper, glass, pluck:giây:tần số"
+  },
+  "render": {
+    "bpm": 96,
+    "lufs": -14,
+    "music_default": "code",
+    "safe": 0.88
+  },
+  "llm": {
+    "cli": "claude",
+    "note": "Đổi 'cli' sang 'gemini' hoặc 'codex' để dùng CLI khác. Lệnh cụ thể ở tools/llm.py (PRESETS)."
+  },
+  "voice": {
+    "engine": "omnivoice",
+    "script": "vi",
+    "ov_voice": "female, young adult",
+    "music": 0.07
+  },
+  "scan": {
+    "n": 150,
+    "top": 15
+  },
+  "skills_build": [
+    "skills/dang-facebook-youtube.md"
+  ],
+  "modes": [
+    "reels",
+    "posts",
+    "long"
+  ],
+  "language": "vi",
+  "long": {
+    "on": true,
+    "download": 0
+  }
+}

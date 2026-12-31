@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- Khuôn bài ảnh 1080×1350, dùng chung cho mọi dự án. render.cjs đưa bài vào window.BAI, màu và tên kênh vào window.KENH.
+     *chữ* = chỗ nhấn. Luật viết và giới hạn chữ: resources/luat-chung/bai-anh.md -->
+<html lang="vi"><head><meta charset="utf-8"><style>
+@font-face{font-family:LEX;src:url(../../resources/fonts-studio/Lexend.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:LEX,sans-serif;display:flex;flex-wrap:wrap;gap:40px;padding:40px;background:#888}
+.page{width:1080px;height:1350px;position:relative;overflow:hidden;flex:none;background:#fff;color:var(--ink);--nhan:var(--main);--phu:color-mix(in srgb,var(--ink) 68%,#fff);--vien:color-mix(in srgb,var(--ink) 12%,#fff)}
+.page.dam{background:var(--main);color:var(--tren);--nhan:var(--tren);--phu:color-mix(in srgb,var(--tren) 82%,var(--main));--vien:color-mix(in srgb,var(--tren) 28%,var(--main))}
+.dau,.chan{position:absolute;left:96px;right:96px;display:flex;align-items:center;gap:20px;font-size:28px;font-weight:600}
+.dau{top:72px;height:84px}.chan{bottom:60px;color:var(--phu)}.dau img{height:72px;max-width:220px;object-fit:contain}
+.dau span:last-child,.chan span:last-child{margin-left:auto;color:var(--phu);font-weight:500}
+.than{position:absolute;left:96px;right:96px;top:196px;bottom:150px;display:flex;flex-direction:column;justify-content:center;gap:36px}
+.kicker{font-size:34px;font-weight:700;color:var(--nhan)}
+h1{font-weight:850;font-size:108px;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+h2{font-weight:800;font-size:76px;line-height:1.14;letter-spacing:-.025em;text-wrap:balance}
+em{font-style:normal;color:var(--nhan)}.dam em{text-decoration:underline;text-decoration-thickness:8px;text-underline-offset:14px}
+p{font-size:44px;line-height:1.42;color:var(--phu);text-wrap:pretty}
+.big{font-size:240px;font-weight:900;line-height:1;letter-spacing:-.05em;color:var(--nhan)}
+ol{list-style:none;display:flex;flex-direction:column;gap:34px}li{display:grid;grid-template-columns:76px 1fr;gap:28px;align-items:start}
+li>b{width:76px;height:76px;border-radius:20px;background:var(--main);color:var(--tren);display:flex;align-items:center;justify-content:center;font-size:36px}
+.dam li>b{background:var(--tren);color:var(--main)}li strong{display:block;font-size:48px;line-height:1.2}li span{display:block;font-size:36px;line-height:1.4;color:var(--phu);margin-top:8px}
+.so{display:block}.so .t{display:flex;justify-content:space-between;align-items:baseline;font-size:42px;font-weight:700;gap:24px}.so .t i{font-style:normal;font-size:64px;font-weight:900;color:var(--nhan)}
+.so .k{height:20px;border-radius:10px;background:var(--vien);margin-top:12px;overflow:hidden}.so .k i{display:block;height:100%;background:var(--nhan);border-radius:10px}
+.take{font-size:42px;font-weight:700;line-height:1.35;padding-top:32px;border-top:3px solid var(--vien)}.src{font-size:28px;color:var(--phu)}
+.nut{align-self:flex-start;background:var(--main);color:var(--tren);border-radius:20px;padding:26px 44px;font-size:42px;font-weight:700}.dam .nut{background:var(--tren);color:var(--main)}
+</style></head><body><script>
+const $ = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const nhan = s => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+window.ve = (B, K) => {
+  for (const [k, v] of Object.entries(K.mau)) document.documentElement.style.setProperty("--" + k, v);
+  const n = B.slides.length;
+  B.slides.forEach((s, i) => {
+    const p = $("section", "page" + (["cover", "quote", "cta"].includes(s.type) ? " dam" : "")), d = $("div", "dau"), t = $("div", "than"), c = $("div", "chan");
+    if (K.logo) { const im = $("img"); im.src = K.logo; d.append(im); }
+    d.append($("span", "", esc(K.ten)), $("span", "", esc(B.series || "")));
+    const add = (tag, cls, x) => x && t.append($(tag, cls, nhan(x)));
+    add("div", "kicker", s.kicker); add("div", "big", s.big);
+    add(["cover", "quote"].includes(s.type) ? "h1" : "h2", "", s.head); add("p", "", s.sub); (s.body || []).forEach(x => add("p", "", x));
+    if (s.type === "list") { const o = $("ol"); s.items.forEach((x, j) => o.append($("li", "", `<b>${j + 1}</b><div><strong>${nhan(x.t)}</strong>${x.d ? `<span>${nhan(x.d)}</span>` : ""}</div>`))); t.append(o); }
+    if (s.type === "stat") { const m = Math.max(...s.items.map(x => x.v)) || 1, o = $("ol"); s.items.forEach(x => o.append($("li", "so", `<div class="t">${nhan(x.t)}<i>${esc(x.v)}${esc(s.unit || "")}</i></div><div class="k"><i style="width:${Math.max(2, x.v / m * 100)}%"></i></div>`))); t.append(o); }
+    add("div", "take", s.take); add("div", "nut", s.btn); add("div", "src", s.src && "Nguồn: " + s.src);
+    c.append($("span", "", esc(K.link || "")), $("span", "", n > 1 ? `${i + 1}/${n}` : ""));
+    p.append(d, t, c); document.body.append(p);
+  });
+  return Promise.all([document.fonts.ready, ...[...document.images].map(x => x.decode().catch(() => x.remove()))]).then(() => {
+    const loi = [];
+    document.querySelectorAll(".page").forEach((p, i) => {
+      const t = p.querySelector(".than");
+      for (let k = 1; t.scrollHeight > t.clientHeight + 1 && k > .7; k -= .04) t.style.zoom = k;
+      if (t.scrollHeight > t.clientHeight + 1) loi.push(`trang ${i + 1}: chữ tràn khung, bớt chữ hoặc tách trang`);
+      if (t.scrollWidth > t.clientWidth + 1) loi.push(`trang ${i + 1}: có từ quá dài, tràn mép phải`);
+    });
+    return loi;
+  });
+};
+</script></body></html>

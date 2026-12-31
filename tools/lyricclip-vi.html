@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Clip karaoke 9:16 tiếng Việt (tools/lyricclip_vi.py). Phong cách: nền phẳng 1 màu nhấn, khối viền đen dày + bóng cứng,
+     avatar pixel (lib-xc.js). KHÁC bản tiếng Trung (tools/lyricclip.html, vở ô ly): video nằm trong thẻ viền đen, lời nằm trong thẻ trắng,
+     nghĩa tiếng Anh từng cụm từ ở trên, câu tiếp theo hiện mờ bên dưới, thẻ thanh điệu (đường đỏ) cho chữ đang hát.
+     Thuần hàm theo thời gian: drawAt(t). ffmpeg đặt video vào ô x 60..1020, y 250..790 (VX, VY, VW, VH).
+     Lề an toàn Reels/Shorts: app che y < 225 và y > 1650, cột nút x > 885 khi y > 1050. -->
+<style>
+@font-face{font-family:BVP;src:url(../../fonts/BeVietnamPro-Black.ttf);font-weight:900}
+@font-face{font-family:BVPX;src:url(../../fonts/BeVietnamPro-ExtraBold.ttf);font-weight:800}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../lib.js"></script>
+<script src="../../lib-xc.js"></script>
+<script>
+const L = /*__LYR__*/null || { dur: 10, credit: "@kenh-goc", song: "Nắng ấm xa dần", color: "yel", lines: [
+  { start: 0.5, end: 4.5, en: "The warm sun fades away", words: [{ a: 0, b: 2, en: "warm sun" }, { a: 2, b: 4, en: "fades away" }],
+    chars: ["Nắng", "ấm", "xa", "dần"].map((h, i) => ({ h, s: 0.5 + i * 0.9, e: 1.3 + i * 0.9 })) },
+  { start: 5, end: 9.5, en: "Leaving me behind", words: [{ a: 0, b: 1, en: "leave" }, { a: 1, b: 2, en: "behind" }, { a: 2, b: 3, en: "me" }],
+    chars: ["Bỏ", "lại", "anh"].map((h, i) => ({ h, s: 5 + i * 1.2, e: 6 + i * 1.2 })) }] };
+const COL = { yel: XC.YEL, mint: XC.MINT, pink: XC.PINK, purple: XC.PURPLE, cream: XC.CREAM }, ACC = COL[L.color] || XC.YEL;
+const VX = 60, VY = 250, VW = 960, VH = 540;            // ô video (khớp lyricclip_vi.py)
+const CX = 470, CW = 820, CY = 1150, CH = 300;          // thẻ lời: tâm lệch trái né cột nút
+const SOFT = "#4a4a4a", MUTE = "#a3a3a3";
+const ease = k => k * k * (3 - 2 * k);
+
+// thanh điệu tiếng Việt từ dấu (NFD): sắc ́ · huyền ̀ · hỏi ̉ · ngã ̃ · nặng ̣ · không dấu = ngang
+const TONE = { "́": ["sắc", "rises"], "̀": ["huyền", "falls"], "̉": ["hỏi", "dips, then rises"], "̃": ["ngã", "broken rise"], "̣": ["nặng", "short, heavy drop"] };
+const toneOf = s => { for (const ch of s.normalize("NFD")) if (TONE[ch]) return TONE[ch]; return ["ngang", "flat"]; };
+const CURVE = { ngang: [[0, .35], [1, .35]], "sắc": [[0, .65], [.45, .55], [1, 0]], "huyền": [[0, .4], [1, .95]], "hỏi": [[0, .3], [.5, .95], [1, .35]], "ngã": [[0, .5], [.4, .62], null, [.55, .5], [1, 0]], "nặng": [[0, .5], [.55, .95]] };
+function curve(name, x, y, w, h, lw = 10) {
+  X.save(); X.strokeStyle = "rgba(26,26,26,.18)"; X.lineWidth = 3; [0, .5, 1].forEach(k => { X.beginPath(); X.moveTo(x, y + h * k); X.lineTo(x + w, y + h * k); X.stroke(); });
+  X.strokeStyle = XC.FLAG; X.lineWidth = lw; X.lineCap = "round"; X.lineJoin = "round"; X.beginPath(); let up = true;
+  (CURVE[name] || []).forEach(p => { if (!p) { up = true; return; } X[up ? "moveTo" : "lineTo"](x + p[0] * w, y + p[1] * h); up = false; }); X.stroke();
+  if (name === "nặng") { X.fillStyle = XC.FLAG; X.beginPath(); X.arc(x + .55 * w, y + .95 * h, lw * 0.9, 0, 7); X.fill(); }
+  X.restore();
+}
+const font = (z, w = 900) => `${w} ${z}px ${w === 900 ? "BVP" : "BVPX"}`;
+const mw = (s, z, w = 900) => { X.font = font(z, w); return X.measureText(s).width; };
+
+function frame() {
+  xbg(ACC);
+  // thẻ video: viền đen dày + bóng cứng; bên trong để đen, ffmpeg phủ video lên đúng ô
+  xbox(VX + VW / 2, VY + VH / 2, VW + 10, VH + 10, "#111", { r: 6, sh: 16, lw: 10 });
+  // nhãn + tên bài + credit
+  // 05/12/2026 (anh dặn: quá nhiều thông tin) → 4 thông tin: video · câu hát + tiếng Anh · thẻ 1 từ đang hát · tên bài nhỏ. Bỏ nhãn, NEXT, thanh điệu, nghĩa từng cụm.
+  const meta = [L.song, L.credit && "Credit: " + L.credit].filter(Boolean).join("  ·  ");
+  if (meta) { X.font = font(fit(meta, 28, 900, 800), 800); X.fillStyle = "rgba(26,26,26,.55)"; X.textAlign = "left"; X.textBaseline = "alphabetic"; X.fillText(meta, 72, 850); }
+}
+const fit = (s, z, w, wt = 900) => { while (z > 18 && mw(s, z, wt) > w) z -= 1; return z; };
+
+// bố cục 1 dòng: chia hàng (≤ 2 hàng) theo cụm từ, cỡ chữ co cho vừa CW - 70
+function layout(ln, z0 = 78) {
+  const n = ln.chars.length, grp = []; let k = 0;   // gom chữ theo cụm từ (words) để không ngắt hàng giữa 1 từ
+  const ws = (ln.words || []).slice().sort((p, q) => p.a - q.a);
+  for (const w of ws) { while (k < w.a) grp.push([k, ++k]); grp.push([w.a, w.b]); k = w.b; }
+  while (k < n) grp.push([k, ++k]);
+  const tryZ = (z, maxRows) => {
+    const sp = z * 0.3, gw = grp.map(([a, b]) => ln.chars.slice(a, b).reduce((s, c) => s + mw(c.h, z), 0) + sp * (b - a - 1));
+    const rows = [[]]; let cur = 0;
+    grp.forEach((g, i) => { const add = (rows[rows.length - 1].length ? sp * 1.6 : 0) + gw[i]; if (cur + add > CW - 70 && rows[rows.length - 1].length) { rows.push([]); cur = 0; } rows[rows.length - 1].push(i); cur += (rows[rows.length - 1].length > 1 ? sp * 1.6 : 0) + gw[i]; });
+    return rows.length <= maxRows && gw.every(w => w <= CW - 70) ? { z, sp, grp, gw, rows } : null;
+  };
+  for (let z = z0; z >= 54; z -= 2) { const r = tryZ(z, 1); if (r) return r; }   // ưu tiên 1 hàng (co chữ tới 54px)
+  for (let z = 62; z >= 36; z -= 2) { const r = tryZ(z, 2); if (r) return r; }   // không vừa thì 2 hàng, chữ nhỏ hơn cho vừa thẻ
+  return null;
+}
+function line(ln, a, t, dy = 0) {
+  if (!ln || a <= 0) return;
+  const lay = layout(ln); if (!lay) return;
+  const { z, sp, grp, gw, rows } = lay, rh = z * 1.8, hasG = false, up = hasG ? z * 1.3 : z * 0.85, dn = ln.en ? z * 0.95 + 8 : z * 0.25;
+  const top = CY - (up + (rows.length - 1) * rh + dn) / 2 + up + dy;
+  X.save(); X.globalAlpha *= a; X.textBaseline = "alphabetic"; X.textAlign = "left";
+  const pos = [];   // x của từng chữ
+  rows.forEach((r, ri) => {
+    const tot = r.reduce((s, gi, j) => s + gw[gi] + (j ? sp * 1.6 : 0), 0); let x = CX - tot / 2; const y = top + ri * rh;
+    r.forEach((gi, j) => { if (j) x += sp * 1.6; const [ga, gb] = grp[gi]; let xx = x;
+      for (let c = ga; c < gb; c++) { const w = mw(ln.chars[c].h, z); pos[c] = { x: xx, w, y }; xx += w + sp; }
+      // nghĩa tiếng Anh của cụm từ: nhỏ ở trên, gạch ôm cụm
+      const W_ = (ln.words || []).find(w => w.a === ga && w.b === gb);
+      if (false && W_ && W_.en) { const gy = y - z * 0.98, sung = t >= ln.chars[ga].s; X.strokeStyle = sung ? XC.K : MUTE; X.lineWidth = 3; X.beginPath(); X.moveTo(x + 4, gy); X.lineTo(x + gw[gi] - 4, gy); X.stroke();
+        let gz = fit(W_.en, 26, gw[gi] + 30, 800); X.font = font(gz, 800); X.fillStyle = sung ? SOFT : MUTE; X.textAlign = "center"; X.fillText(W_.en, x + gw[gi] / 2, gy - 9); X.textAlign = "left"; }
+      x += gw[gi]; });
+  });
+  // chữ: đang hát = khối vàng chạy theo (nền vàng viền đen), đã hát = đen, chưa hát = xám
+  ln.chars.forEach((c, i) => { const p = pos[i]; if (!p) return; const k = cl((t - c.s) / Math.max(0.08, c.e - c.s));
+    if (k > 0 && k < 1) { X.fillStyle = XC.YEL; X.fillRect(p.x - 6, p.y - z * 0.82, (p.w + 12) * ease(k), z * 1.06); X.strokeStyle = XC.K; X.lineWidth = 3; X.strokeRect(p.x - 6, p.y - z * 0.82, p.w + 12, z * 1.06); }
+    X.font = font(z); X.fillStyle = t >= c.s ? XC.K : MUTE; X.fillText(c.h, p.x, p.y); });
+  // câu tiếng Anh
+  if (ln.en) { const ez = fit(ln.en, 40, CW - 80, 800); X.font = font(ez, 800); X.fillStyle = SOFT; X.textAlign = "center"; X.fillText(ln.en, CX, top + (rows.length - 1) * rh + z * 1.05); }
+  X.restore();
+}
+function next(ln, a) {   // câu tiếp theo: mờ, dưới thẻ lời, để người xem chuẩn bị hát
+  if (!ln || a <= 0) return;
+  const s = ln.chars.map(c => c.h).join(" "); X.save(); X.globalAlpha *= a * 0.75;
+  X.font = font(24, 800); X.fillStyle = XC.K; X.textAlign = "left"; X.fillText("NEXT", 72, CY + CH / 2 + 62);
+  X.font = font(fit(s, 40, 720)); X.fillText(s, 150, CY + CH / 2 + 64); X.restore();
+}
+function toneChip(c, a) {   // chữ đang hát: thanh gì, đường giọng đi thế nào
+  if (!c || a <= 0) return;
+  const [nm, en] = toneOf(c.h), w = 520, h = 96, x = 60 + w / 2, y = 1556;
+  xbox(x, y, w, h, XC.WH, { r: 18, sh: 9, lw: 6, a, draw: () => {
+    curve(nm, -w / 2 + 26, -h / 2 + 24, 92, 48, 9);
+    X.textAlign = "left"; X.textBaseline = "alphabetic"; X.font = font(fit(c.h, 44, 150)); X.fillStyle = XC.K; X.fillText(c.h, -w / 2 + 138, 14);
+    const cw = Math.min(150, mw(c.h, 44)); X.font = font(26, 800); X.fillStyle = SOFT; X.fillText(`${nm} · ${en}`, -w / 2 + 138 + cw + 18, 12); } });
+}
+function mark(t) {   // avatar Mai hát nhún nhẹ + tên kênh (chống copy), trên vùng app che
+  xava("mai", 960, 1586, 48, XC.WH, { mood: "happy", t, bob: true });
+  X.save(); X.font = font(28); X.fillStyle = XC.K; X.textAlign = "right"; X.textBaseline = "middle"; X.fillText(L.kenh || "", 896, 1600); X.restore();
+}
+function wordCard(ln, ci, a) {   // 1 thông tin chính: cụm từ đang hát = nghĩa tiếng Anh (thẻ bạc hà, nảy nhẹ khi đổi từ)
+  if (!ln || ci < 0 || a <= 0) return;
+  const w = (ln.words || []).find(w => ci >= w.a && ci < w.b && w.en); if (!w) return;
+  const vi = ln.chars.slice(w.a, w.b).map(c => c.h).join(" "), en = w.en, z = 54, ez = 40;
+  const wv = mw(vi, z), we = mw(en, ez, 800), eq = mw("=", 44), bw = Math.min(CW, wv + we + eq + 120), y = 1352;
+  const sc = xpop(t_, ln.chars[w.a].s, 0.3) || 1;
+  xbox(CX, y, bw, 112, XC.MINT, { r: 20, sh: 10, lw: 7, a, sc, draw: () => {
+    let x = -bw / 2 + 40; X.textAlign = "left"; X.textBaseline = "middle";
+    X.font = font(fit(vi, z, bw * 0.5)); X.fillStyle = XC.K; X.fillText(vi, x, 4); x += Math.min(wv, bw * 0.5) + 22;
+    X.font = font(44); X.fillText("=", x, 2); x += eq + 22;
+    X.font = font(fit(en, ez, bw / 2 - 60, 800), 800); X.fillStyle = SOFT; X.fillText(en, x, 4); } });
+}
+let t_ = 0;
+function drawAt(t) {
+  t_ = t;
+  frame();
+  xbox(CX, CY, CW, CH, XC.WH, { r: 22, sh: 14, lw: 8 });
+  const Ls = L.lines || []; let i = -1;
+  for (let k = 0; k < Ls.length; k++) if (t >= Ls[k].start - 0.3) i = k;
+  if (i < 0) { line(Ls[0], 0.45, -1); mark(t); return; }
+  const cur = Ls[i], prv = Ls[i - 1], k = ease(cl((t - (cur.start - 0.3)) / 0.28));
+  X.save(); X.beginPath(); X.rect(CX - CW / 2, CY - CH / 2, CW, CH); X.clip();
+  if (prv && k < 1) line(prv, 1 - k, t, -k * 40);
+  line(cur, k, t, (1 - k) * 46);
+  X.restore();
+  const act = [...cur.chars].reverse().find(c => t >= c.s) || cur.chars[0];   // chữ mới nhất đã bắt đầu hát
+  // 05/12/2026: anh bỏ thẻ từ bạc hà (nhảy theo từng chữ, rối mắt) → khung chỉ còn video · câu hát + tiếng Anh · tên bài
+  mark(t);
+}
+drawAt(0);
+</script></body></html>

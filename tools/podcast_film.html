@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Podcast film</title>
+<style>
+@font-face{font-family:BVP;src:url('../../../fonts/BeVietnamPro-Black.ttf');font-weight:900}
+@font-face{font-family:BVPX;src:url('../../../fonts/BeVietnamPro-ExtraBold.ttf');font-weight:800}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:contain}
+</style></head><body>
+<canvas id="c" width="__W__" height="__H__"></canvas>
+<script src="../../../lib.js"></script>
+<script src="lib-zh.js"></script>
+<script src="data.js"></script>
+<script>
+// KHUÔN PODCAST (tools/podcast.py chép vào từng tập). 1 cảnh tĩnh phóng rất chậm + đèn thở · câu giữa khung:
+// chữ Hán sáng dần theo giọng → pinyin màu kem → sóng âm theo giọng thật → câu tiếng Anh. Không vẽ nhạc, không vẽ phụ đề khác.
+// Trang Podcast Studio xem trực tiếp: gọi window.setEP(ep) khi anh sửa chữ (không cần render), window.drawAt(t) theo tiếng.
+// 07/12/2026: thêm kiểu "radio" (layout.style) theo reel 早安电台: nền video ghép từ clip Pinterest (bg.mp4), chữ ở dưới (pinyin → chữ Hán → tiếng Anh),
+// thẻ ngày to trong câu mở, tên kênh mờ giữa khung. Bản xuất có nền video: #render&alpha → chỉ vẽ chữ lên khung trong suốt, ffmpeg chồng lên bg.mp4.
+let EP = window.EP0;
+const ALPHA = location.hash.includes('alpha'), LIVE = !location.hash.includes('render');
+const BG = new Image(); let bgSrc = '';
+const BV = document.createElement('video'); BV.muted = true; BV.playsInline = true; BV.preload = 'auto'; let bvSrc = '', lastT = -1;
+function setEP(e) { EP = e; if (e.scene && e.scene !== bgSrc) { bgSrc = e.scene; BG.src = e.scene; } if (!ALPHA && e.bgv && e.bgv !== bvSrc) { bvSrc = e.bgv; BV.src = e.bgv; } if (!e.bgv) bvSrc = ''; }
+window.setEP = setEP; setEP(EP);
+const U = Math.min(W, H) / 1080, TALL = H > W;
+function cur(t) { let k = -1; EP.seg.forEach((s, i) => { if (t >= s.s - 0.35) k = i; }); return k; }
+function cover() { const r = Math.max(W / BG.naturalWidth, H / BG.naturalHeight), w = BG.naturalWidth * r, h = BG.naturalHeight * r; X.drawImage(BG, (W - w) / 2, (H - h) / 2, w, h); }
+function fit(s, size, maxW, font) { X.font = `${font} ${size}px ${font === 700 ? HZ : 'BVPX'}`; while (X.measureText(s).width > maxW && size > 30) { size -= 2; X.font = `${font} ${size}px ${font === 700 ? HZ : 'BVPX'}`; } return size; }
+function drawVideo(t, A) {   // xem trực tiếp: video nền chạy theo đồng hồ giọng của trang
+  if (!bvSrc || BV.readyState < 2) return false;
+  const moving = t > lastT && t - lastT < 0.15; lastT = t;
+  if (moving) { if (BV.paused) BV.play().catch(() => {}); if (Math.abs(BV.currentTime - t) > 0.3) BV.currentTime = t; }
+  else { if (!BV.paused) BV.pause(); if (Math.abs(BV.currentTime - t) > 0.04) BV.currentTime = t; }
+  const r = Math.max(W / BV.videoWidth, H / BV.videoHeight), w = BV.videoWidth * r, h = BV.videoHeight * r;
+  X.save(); X.globalAlpha = A; X.drawImage(BV, (W - w) / 2, (H - h) / 2, w, h); X.restore(); return true;
+}
+function drawRadio(t) {
+  const DUR = EP.dur, A = ss(0, 1.2, t) * (1 - ss(DUR - 1.2, DUR, t));
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.clearRect(0, 0, W, H);
+  if (!ALPHA) { X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
+    if (!drawVideo(t, A) && BG.complete && BG.naturalWidth) { X.save(); X.globalAlpha = A; cover(); X.restore(); } }
+  const g = X.createLinearGradient(0, H * (TALL ? 0.5 : 0.55), 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${0.62 * A})`); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  const i0 = cur(t), dA = EP.date && i0 === 0 ? ss(EP.seg[0].s - 0.35, EP.seg[0].s + 0.15, t) * (EP.seg.length > 1 ? 1 - ss(EP.seg[1].s - 0.45, EP.seg[1].s - 0.25, t) : 1) : 0;
+  if (EP.brand) { X.save(); X.globalAlpha = 0.5 * A * (1 - dA); X.fillStyle = '#F2C86B'; X.font = `800 ${(TALL ? 32 : 26) * U}px BVPX`; X.textAlign = 'center'; X.letterSpacing = `${6 * U}px`; X.shadowColor = 'rgba(0,0,0,.5)'; X.shadowBlur = 8 * U; X.fillText(`-  ${EP.brand}  -`, W / 2, H * (TALL ? 0.42 : 0.5)); X.restore(); }
+  const i = cur(t); if (i < 0) return; const s = EP.seg[i];
+  const a = A * ss(s.s - 0.35, s.s + 0.15, t) * (i < EP.seg.length - 1 ? 1 - ss(EP.seg[i + 1].s - 0.45, EP.seg[i + 1].s - 0.25, t) : 1);
+  if (i === 0 && EP.date) {   // thẻ ngày to trong câu mở
+    X.save(); X.globalAlpha = a; X.textAlign = 'center'; X.fillStyle = '#FFF4DE'; X.shadowColor = 'rgba(0,0,0,.55)'; X.shadowBlur = 22 * U;
+    X.font = `900 ${(TALL ? 190 : 150) * U}px BVP`; X.fillText(EP.date.md, W / 2, H * (TALL ? 0.3 : 0.33));
+    X.font = `800 ${(TALL ? 50 : 38) * U}px BVPX`; X.fillText(EP.date.wd.split('·')[0].trim(), W / 2, H * (TALL ? 0.3 : 0.33) + (TALL ? 90 : 70) * U);
+    X.globalAlpha = a * 0.85; X.font = `italic 800 ${(TALL ? 40 : 30) * U}px BVPX`; X.fillText(EP.date.wd.split('·')[1].trim(), W / 2, H * (TALL ? 0.3 : 0.33) + (TALL ? 148 : 116) * U); X.restore();
+  }
+  const maxW = (TALL ? 0.88 : 0.8) * W, HY = H * (TALL ? 0.72 : 0.84);
+  X.save(); X.shadowColor = 'rgba(0,0,0,.75)'; X.shadowBlur = 14 * U; X.textBaseline = 'alphabetic'; X.textAlign = 'left';
+  let hs = (TALL ? 96 : 64) * U; X.font = `800 ${hs}px ${HZB}`; while (X.measureText(s.h).width > maxW && hs > 30) { hs -= 2; X.font = `800 ${hs}px ${HZB}`; }   // chữ Hán đậm không chân: đọc rõ trên nền video
+  const ch = [...s.h], ws = ch.map(c => X.measureText(c).width), tw = ws.reduce((p, q) => p + q, 0);
+  let x = W / 2 - tw / 2; const k = (t - s.s) / Math.max(.3, s.d);
+  ch.forEach((c, j) => { const on = ss(j / ch.length - 0.02, (j + 1) / ch.length, k); X.globalAlpha = a * (0.6 + 0.4 * on); X.fillStyle = on > 0.5 ? '#FFFFFF' : '#E9E2D4'; X.fillText(c, x, HY); x += ws[j]; });
+  X.restore();
+  X.save(); X.shadowColor = 'rgba(0,0,0,.75)'; X.shadowBlur = 10 * U; const ps = fit(s.p, (TALL ? 42 : 32) * U, maxW, 800); py(s.p, W / 2, HY - hs - 14 * U, ps, a, { col: '#F6D9A8' }); X.restore();
+  X.save(); X.globalAlpha = a; X.shadowColor = 'rgba(0,0,0,.8)'; X.shadowBlur = 10 * U; X.fillStyle = '#FFF4DE'; const es = fit(s.e, (TALL ? 42 : 32) * U, maxW, 800); X.font = `italic 800 ${es}px BVPX`; X.textAlign = 'center'; X.fillText(s.e, W / 2, HY + es + 22 * U); X.restore();
+}
+function draw(t) {
+  if ((EP.layout || {}).style === 'radio') return drawRadio(t);
+  const DUR = EP.dur, L = EP.layout || {}, TX = (L.tx ?? (TALL ? 0.47 : 0.61)) * W, TY = (L.ty ?? (TALL ? 0.36 : 0.31)) * H;
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.clearRect(0, 0, W, H); if (!ALPHA) { X.fillStyle = '#000'; X.fillRect(0, 0, W, H); }
+  const A = ss(0, 1.2, t) * (1 - ss(DUR - 1.2, DUR, t));
+  if (ALPHA || drawVideo(t, A)) {} else if (BG.complete && BG.naturalWidth) { const z = 1 + 0.035 * t / DUR; X.save(); X.translate(W / 2, H / 2); X.scale(z, z); X.translate(-W / 2, -H / 2); X.globalAlpha = A; cover(); X.restore(); }
+  if (L.glow) {   // đèn thở nhẹ (toạ độ 0..1 theo khung)
+    const f = 0.10 + 0.03 * Math.sin(t * 1.7) + 0.015 * Math.sin(t * 5.3), gx = L.glow[0] * W, gy = L.glow[1] * H;
+    X.save(); X.globalCompositeOperation = 'screen'; const g = X.createRadialGradient(gx, gy, 10, gx, gy, 420 * U); g.addColorStop(0, `rgba(255,190,110,${f * A})`); g.addColorStop(1, 'rgba(255,190,110,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H); X.restore();
+  }
+  X.save(); const v = X.createRadialGradient(TX, TY + 90 * U, 60 * U, TX, TY + 90 * U, 700 * U); v.addColorStop(0, `rgba(0,0,0,${0.4 * A})`); v.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = v; X.fillRect(0, 0, W, H); X.restore();
+  if (EP.brand) { X.save(); X.globalAlpha = 0.8 * A; X.fillStyle = '#F3E6CF'; X.font = `800 ${30 * U}px BVPX`; X.textAlign = TALL ? 'center' : 'left'; X.fillText(EP.brand, TALL ? W / 2 : 70 * U, TALL ? 300 * U : 90 * U); X.restore(); }
+  const i = cur(t); if (i < 0) return; const s = EP.seg[i];
+  const a = A * ss(s.s - 0.35, s.s + 0.15, t) * (i < EP.seg.length - 1 ? 1 - ss(EP.seg[i + 1].s - 0.45, EP.seg[i + 1].s - 0.25, t) : 1);
+  const maxW = (TALL ? 0.84 : 0.62) * W;
+  X.save(); X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 18 * U; X.textBaseline = 'alphabetic'; X.textAlign = 'left';
+  const hs = fit(s.h, 92 * U, maxW, 700), ch = [...s.h], ws = ch.map(c => X.measureText(c).width), tw = ws.reduce((p, q) => p + q, 0);
+  let x = TX - tw / 2; const k = (t - s.s) / Math.max(.3, s.d);
+  ch.forEach((c, j) => { const on = ss(j / ch.length - 0.02, (j + 1) / ch.length, k); X.globalAlpha = a * (0.45 + 0.55 * on); X.fillStyle = on > 0.5 ? '#FFF4DE' : '#E8DCC6'; X.fillText(c, x, TY); x += ws[j]; });
+  X.restore();
+  X.save(); X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 12 * U; const ps = fit(s.p, 40 * U, maxW, 800); py(s.p, TX, TY + hs * 0.2 + 52 * U, ps, a, { col: '#F6D9A8' }); X.restore();
+  const r = (EP.rms || [])[Math.min((EP.rms || []).length - 1, Math.round(t * 30))] || 0, wy = TY + 150 * U;
+  X.save(); X.globalAlpha = a * 0.9; X.fillStyle = '#FFF4DE';
+  for (let b = 0; b < 41; b++) { const d = Math.abs(b - 20), e = Math.max(0.06, r * Math.exp(-d * d / 90) * (0.6 + 0.4 * Math.abs(Math.sin(b * 1.7 + t * 9)))), h = (8 + e * 90) * U; X.beginPath(); X.roundRect(TX + (b - 20) * 16 * U - 3 * U, wy - h / 2, 6 * U, h, 3 * U); X.fill(); }
+  X.restore();
+  X.save(); X.globalAlpha = a; X.shadowColor = 'rgba(0,0,0,.7)'; X.shadowBlur = 12 * U; X.fillStyle = '#FFF4DE'; const es = fit(s.e, 40 * U, maxW, 800); X.font = `italic 800 ${es}px BVPX`; X.textAlign = 'center'; X.fillText(s.e, TX, wy + 120 * U); X.restore();
+}
+window.drawAt = t => draw(t);
+if (!location.hash.includes('render') && !location.hash.includes('live')) { const t0 = performance.now(); (function loop() { draw(((performance.now() - t0) / 1000) % EP.dur); requestAnimationFrame(loop); })(); }
+</script></body></html>

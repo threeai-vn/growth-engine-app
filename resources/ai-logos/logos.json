@@ -1,0 +1,373 @@
+[
+ {
+  "id": "claude",
+  "ten": "Claude",
+  "nhom": "Trợ lý",
+  "den": "claude.png",
+  "trang": "claude.png"
+ },
+ {
+  "id": "claudecode",
+  "ten": "Claude Code",
+  "nhom": "Agent",
+  "den": "claudecode.png",
+  "trang": "claudecode.png"
+ },
+ {
+  "id": "anthropic",
+  "ten": "Anthropic",
+  "nhom": "Hãng",
+  "den": "anthropic-trang.png",
+  "trang": "anthropic-den.png"
+ },
+ {
+  "id": "openai",
+  "ten": "ChatGPT / OpenAI",
+  "nhom": "Trợ lý",
+  "den": "openai-trang.png",
+  "trang": "openai-den.png"
+ },
+ {
+  "id": "codex",
+  "ten": "Codex",
+  "nhom": "Agent",
+  "den": "codex.png",
+  "trang": "codex.png"
+ },
+ {
+  "id": "gemini",
+  "ten": "Gemini",
+  "nhom": "Trợ lý",
+  "den": "gemini.png",
+  "trang": "gemini.png"
+ },
+ {
+  "id": "geminicli",
+  "ten": "Gemini CLI",
+  "nhom": "Agent",
+  "den": "geminicli.png",
+  "trang": "geminicli.png"
+ },
+ {
+  "id": "antigravity",
+  "ten": "Antigravity",
+  "nhom": "Agent",
+  "den": "antigravity.png",
+  "trang": "antigravity.png"
+ },
+ {
+  "id": "google",
+  "ten": "Google",
+  "nhom": "Hãng",
+  "den": "google.png",
+  "trang": "google.png"
+ },
+ {
+  "id": "copilot",
+  "ten": "Microsoft Copilot",
+  "nhom": "Trợ lý",
+  "den": "copilot.png",
+  "trang": "copilot.png"
+ },
+ {
+  "id": "githubcopilot",
+  "ten": "GitHub Copilot",
+  "nhom": "Agent",
+  "den": "githubcopilot-trang.png",
+  "trang": "githubcopilot-den.png"
+ },
+ {
+  "id": "cursor",
+  "ten": "Cursor",
+  "nhom": "Agent",
+  "den": "cursor-trang.png",
+  "trang": "cursor-den.png"
+ },
+ {
+  "id": "windsurf",
+  "ten": "Windsurf",
+  "nhom": "Agent",
+  "den": "windsurf-trang.png",
+  "trang": "windsurf-den.png"
+ },
+ {
+  "id": "devin",
+  "ten": "Devin",
+  "nhom": "Agent",
+  "den": "devin.png",
+  "trang": "devin.png"
+ },
+ {
+  "id": "manus",
+  "ten": "Manus",
+  "nhom": "Agent",
+  "den": "manus-trang.png",
+  "trang": "manus-den.png"
+ },
+ {
+  "id": "openclaw",
+  "ten": "OpenClaw",
+  "nhom": "Agent",
+  "den": "openclaw.png",
+  "trang": "openclaw.png"
+ },
+ {
+  "id": "hermesagent",
+  "ten": "Hermes Agent",
+  "nhom": "Agent",
+  "den": "hermesagent-trang.png",
+  "trang": "hermesagent-den.png"
+ },
+ {
+  "id": "openhands",
+  "ten": "OpenHands",
+  "nhom": "Agent",
+  "den": "openhands-trang.png",
+  "trang": "openhands.png"
+ },
+ {
+  "id": "opencode",
+  "ten": "OpenCode",
+  "nhom": "Agent",
+  "den": "opencode-trang.png",
+  "trang": "opencode-den.png"
+ },
+ {
+  "id": "cline",
+  "ten": "Cline",
+  "nhom": "Agent",
+  "den": "cline-trang.png",
+  "trang": "cline-den.png"
+ },
+ {
+  "id": "kilocode",
+  "ten": "Kilo Code",
+  "nhom": "Agent",
+  "den": "kilocode-trang.png",
+  "trang": "kilocode-den.png"
+ },
+ {
+  "id": "goose",
+  "ten": "Goose",
+  "nhom": "Agent",
+  "den": "goose-trang.png",
+  "trang": "goose-den.png"
+ },
+ {
+  "id": "trae",
+  "ten": "Trae",
+  "nhom": "Agent",
+  "den": "trae.png",
+  "trang": "trae.png"
+ },
+ {
+  "id": "replit",
+  "ten": "Replit",
+  "nhom": "Agent",
+  "den": "replit.png",
+  "trang": "replit.png"
+ },
+ {
+  "id": "lovable",
+  "ten": "Lovable",
+  "nhom": "Agent",
+  "den": "lovable.png",
+  "trang": "lovable.png"
+ },
+ {
+  "id": "v0",
+  "ten": "v0",
+  "nhom": "Agent",
+  "den": "v0-trang.png",
+  "trang": "v0-den.png"
+ },
+ {
+  "id": "perplexity",
+  "ten": "Perplexity",
+  "nhom": "Trợ lý",
+  "den": "perplexity.png",
+  "trang": "perplexity.png"
+ },
+ {
+  "id": "grok",
+  "ten": "Grok",
+  "nhom": "Trợ lý",
+  "den": "grok-trang.png",
+  "trang": "grok-den.png"
+ },
+ {
+  "id": "deepseek",
+  "ten": "DeepSeek",
+  "nhom": "Trợ lý",
+  "den": "deepseek.png",
+  "trang": "deepseek.png"
+ },
+ {
+  "id": "qwen",
+  "ten": "Qwen",
+  "nhom": "Trợ lý",
+  "den": "qwen.png",
+  "trang": "qwen.png"
+ },
+ {
+  "id": "kimi",
+  "ten": "Kimi",
+  "nhom": "Trợ lý",
+  "den": "kimi-trang.png",
+  "trang": "kimi.png"
+ },
+ {
+  "id": "minimax",
+  "ten": "MiniMax",
+  "nhom": "Trợ lý",
+  "den": "minimax.png",
+  "trang": "minimax.png"
+ },
+ {
+  "id": "mistral",
+  "ten": "Mistral",
+  "nhom": "Trợ lý",
+  "den": "mistral.png",
+  "trang": "mistral.png"
+ },
+ {
+  "id": "metaai",
+  "ten": "Meta AI",
+  "nhom": "Trợ lý",
+  "den": "metaai.png",
+  "trang": "metaai.png"
+ },
+ {
+  "id": "poe",
+  "ten": "Poe",
+  "nhom": "Trợ lý",
+  "den": "poe-trang.png",
+  "trang": "poe.png"
+ },
+ {
+  "id": "mcp",
+  "ten": "MCP",
+  "nhom": "Nền tảng",
+  "den": "mcp-trang.png",
+  "trang": "mcp-den.png"
+ },
+ {
+  "id": "n8n",
+  "ten": "n8n",
+  "nhom": "Tự động",
+  "den": "n8n.png",
+  "trang": "n8n.png"
+ },
+ {
+  "id": "zapier",
+  "ten": "Zapier",
+  "nhom": "Tự động",
+  "den": "zapier.png",
+  "trang": "zapier.png"
+ },
+ {
+  "id": "make",
+  "ten": "Make",
+  "nhom": "Tự động",
+  "den": "make.png",
+  "trang": "make.png"
+ },
+ {
+  "id": "dify",
+  "ten": "Dify",
+  "nhom": "Nền tảng",
+  "den": "dify.png",
+  "trang": "dify.png"
+ },
+ {
+  "id": "coze",
+  "ten": "Coze",
+  "nhom": "Nền tảng",
+  "den": "coze-trang.png",
+  "trang": "coze-den.png"
+ },
+ {
+  "id": "crewai",
+  "ten": "CrewAI",
+  "nhom": "Nền tảng",
+  "den": "crewai-trang.png",
+  "trang": "crewai.png"
+ },
+ {
+  "id": "langchain",
+  "ten": "LangChain",
+  "nhom": "Nền tảng",
+  "den": "langchain.png",
+  "trang": "langchain.png"
+ },
+ {
+  "id": "langgraph",
+  "ten": "LangGraph",
+  "nhom": "Nền tảng",
+  "den": "langgraph-trang.png",
+  "trang": "langgraph.png"
+ },
+ {
+  "id": "ollama",
+  "ten": "Ollama",
+  "nhom": "Nền tảng",
+  "den": "ollama-trang.png",
+  "trang": "ollama-den.png"
+ },
+ {
+  "id": "huggingface",
+  "ten": "Hugging Face",
+  "nhom": "Nền tảng",
+  "den": "huggingface.png",
+  "trang": "huggingface.png"
+ },
+ {
+  "id": "notebooklm",
+  "ten": "NotebookLM",
+  "nhom": "Công cụ",
+  "den": "notebooklm-trang.png",
+  "trang": "notebooklm-den.png"
+ },
+ {
+  "id": "notion",
+  "ten": "Notion",
+  "nhom": "Công cụ",
+  "den": "notion-trang.png",
+  "trang": "notion-den.png"
+ },
+ {
+  "id": "elevenlabs",
+  "ten": "ElevenLabs",
+  "nhom": "Công cụ",
+  "den": "elevenlabs-trang.png",
+  "trang": "elevenlabs-den.png"
+ },
+ {
+  "id": "midjourney",
+  "ten": "Midjourney",
+  "nhom": "Công cụ",
+  "den": "midjourney-trang.png",
+  "trang": "midjourney-den.png"
+ },
+ {
+  "id": "runway",
+  "ten": "Runway",
+  "nhom": "Công cụ",
+  "den": "runway-trang.png",
+  "trang": "runway-den.png"
+ },
+ {
+  "id": "kling",
+  "ten": "Kling",
+  "nhom": "Công cụ",
+  "den": "kling.png",
+  "trang": "kling.png"
+ },
+ {
+  "id": "suno",
+  "ten": "Suno",
+  "nhom": "Công cụ",
+  "den": "suno-trang.png",
+  "trang": "suno-den.png"
+ }
+]

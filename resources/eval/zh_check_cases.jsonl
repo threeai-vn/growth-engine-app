@@ -1,0 +1,30 @@
+{"kind": "pinyin", "han": "对不起", "val": "duì bu qǐ", "expect": "ok", "note": "thanh nhẹ chuẩn (CEDICT dui4 bu5 qi3) · báo nhầm 18/11/2026"}
+{"kind": "pinyin", "han": "没关系", "val": "méi guān xi", "expect": "ok", "note": "thanh nhẹ chuẩn (xi5) · báo nhầm 18/11/2026"}
+{"kind": "pinyin", "han": "不客气", "val": "bú kè qi", "expect": "ok", "note": "biến thanh 不 + thanh nhẹ · báo nhầm 18/11/2026"}
+{"kind": "pinyin", "han": "谢谢", "val": "xiè xie", "expect": "ok", "note": "chữ lặp thanh nhẹ"}
+{"kind": "pinyin", "han": "早上好", "val": "zǎo shang hǎo", "expect": "ok", "note": "早上 zao3 shang5 · từng bị soát lẻ chữ 上"}
+{"kind": "pinyin", "han": "我明白了", "val": "wǒ míng bai le", "expect": "ok", "note": "明白 ming2 bai5 · từng bị soát lẻ chữ 白"}
+{"kind": "pinyin", "han": "干弟弟", "val": "gān dì di", "expect": "ok", "note": "chữ lặp"}
+{"kind": "pinyin", "han": "听一听", "val": "tīng yi tīng", "expect": "ok", "note": "一 giữa động từ lặp đọc nhẹ"}
+{"kind": "pinyin", "han": "我不打算出去", "val": "wǒ bù dǎ suàn chū qu", "expect": "ok", "note": "补语 xu hướng 出去 chūqu đọc nhẹ (giáo trình HSK ghi chūqu) · CEDICT ghi qu4 nên máy còn báo"}
+{"kind": "pinyin", "han": "我们", "val": "wǒ men", "expect": "ok", "note": ""}
+{"kind": "pinyin", "han": "朋友", "val": "péng you", "expect": "ok", "note": ""}
+{"kind": "pinyin", "han": "东西", "val": "dōng xi", "expect": "ok", "note": "đồ vật (xi5)"}
+{"kind": "pinyin", "han": "不对", "val": "bú duì", "expect": "ok", "note": "不 trước thanh 4 → bú"}
+{"kind": "pinyin", "han": "你好", "val": "ní hǎo", "expect": "ok", "note": "biến thanh 3-3 viết thẳng"}
+{"kind": "pinyin", "han": "没关系", "val": "méi guān xī", "expect": "sai", "note": "sai thanh: xī"}
+{"kind": "pinyin", "han": "中国", "val": "zhōng guo", "expect": "sai", "note": "guó không phải thanh nhẹ"}
+{"kind": "pinyin", "han": "你好", "val": "ni hǎo", "expect": "sai", "note": "thiếu dấu ở âm đầu"}
+{"kind": "pinyin", "han": "不好", "val": "bú hǎo", "expect": "sai", "note": "不 trước thanh 3 phải là bù"}
+{"kind": "pinyin", "han": "谢谢", "val": "xiě xie", "expect": "sai", "note": "sai thanh"}
+{"kind": "pinyin", "han": "喜欢", "val": "xǐ huàn", "expect": "sai", "note": "sai thanh"}
+{"kind": "pinyin", "han": "学习", "val": "xué xí xí", "expect": "sai", "note": "thừa âm tiết"}
+{"kind": "gloss", "han": "不行", "val": "no, not okay", "expect": "ok", "note": "nghĩa đúng, từ điển ghi khác chữ · báo nhầm"}
+{"kind": "gloss", "han": "不大", "val": "not big", "expect": "ok", "note": "nghĩa đen chấp nhận được"}
+{"kind": "gloss", "han": "乱", "val": "messy", "expect": "ok", "note": ""}
+{"kind": "gloss", "han": "旁边", "val": "next to", "expect": "ok", "note": ""}
+{"kind": "gloss", "han": "铭记", "val": "remember always", "expect": "ok", "note": ""}
+{"kind": "gloss", "han": "谢谢", "val": "thank you", "expect": "ok", "note": ""}
+{"kind": "gloss", "han": "谢谢", "val": "goodbye", "expect": "sai", "note": "nghĩa sai"}
+{"kind": "gloss", "han": "苹果", "val": "banana", "expect": "sai", "note": "nghĩa sai"}
+{"kind": "gloss", "han": "老师", "val": "student", "expect": "sai", "note": "nghĩa sai"}

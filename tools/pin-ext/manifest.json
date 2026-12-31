@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Growth Engine · Pinterest",
+  "version": "1.0",
+  "description": "Cho trang Kho stock Pinterest của Growth Engine (127.0.0.1:8765) tìm video bằng phiên Pinterest trong Chrome này. Chỉ gọi pinterest.com khi trang Growth Engine hỏi.",
+  "host_permissions": ["https://www.pinterest.com/*"],
+  "background": { "service_worker": "bg.js" },
+  "content_scripts": [{ "matches": ["http://127.0.0.1:8765/*", "http://localhost:8765/*"], "js": ["bridge.js"], "run_at": "document_start" }]
+}

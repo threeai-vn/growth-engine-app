@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Nửa dưới clip karaoke 9:16 (tools/lyricclip.py). Thuần hàm theo thời gian: drawAt(t). Video gốc được ffmpeg đặt lên vùng y 225..833.
+     Nền Vở ô ly NHẸ (anh dặn 22/11/2026: đừng làm rối mắt, tập trung vào chữ karaoke): giấy kem mờ, dòng kẻ rất nhạt, không nhân vật.
+     Lề an toàn Reels/Shorts: app che y < 225 và y > 1650, cột nút x > 885 khi y > 1050 → chữ nằm trong x 60..880. -->
+<style>
+@font-face{font-family:BVP;src:url(../../fonts/BeVietnamPro-Black.ttf);font-weight:900}
+@font-face{font-family:BVPX;src:url(../../fonts/BeVietnamPro-ExtraBold.ttf);font-weight:800}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas><img id="logo" src="/*__LOGO__*/" style="display:none" alt="">
+<script>
+const L = /*__LYR__*/null || {dur: 8, credit: "@kenh-goc", song: "南山南", song_py: "Nán Shān Nán", lines: [{start: 1, end: 6, en: "In his heart there is no home", words: [{a: 0, b: 2, en: "his"}, {a: 2, b: 4, en: "in heart"}, {a: 4, b: 5, en: "again"}, {a: 5, b: 7, en: "can't hold"}],
+  chars: [..."他的心里再装不"].map((h, i) => ({h, p: ["tā","de","xīn","lǐ","zài","zhuāng","bù"][i], s: 1 + i * 0.6, e: 1.6 + i * 0.6}))}]};
+const C = document.getElementById("c"), X = C.getContext("2d"), W = 1080, H = 1920;
+const PAPER = "#F5EEDC", INK = "#1E1B18", SOFT = "#6F675C", MUTED = "#B9B0A0", SEAL = "#D9412F", HL = "#FFE066";
+const TONE = {1: "#E0463C", 2: "#E8912D", 3: "#2F9A5B", 4: "#2F6FDB", 5: "#8A8478"};
+const _T = {1: "āēīōūǖ", 2: "áéíóúǘ", 3: "ǎěǐǒǔǚ", 4: "àèìòùǜ"};
+const toneOf = s => { for (const k in _T) for (const c of s) if (_T[k].includes(c)) return +k; return 5; };
+const HZ = '"Kaiti SC","STKaiti","KaiTi","Songti SC","PingFang SC",serif';
+const TOP_Y = 225, TOP_H = 608, CX = 470, MAXW = 820;   // tâm chữ lệch trái để né cột nút bên phải
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = k => k * k * (3 - 2 * k);
+
+function bg() {
+  X.fillStyle = PAPER; X.fillRect(0, 0, W, H);
+  X.strokeStyle = "rgba(160,120,100,.09)"; X.lineWidth = 2;          // dòng kẻ ô ly rất nhạt
+  for (let y = TOP_Y + TOP_H + 60; y < H; y += 72) { X.beginPath(); X.moveTo(0, y); X.lineTo(W, y); X.stroke(); }
+  X.strokeStyle = "rgba(217,65,47,.12)"; X.beginPath(); X.moveTo(40, TOP_Y + TOP_H); X.lineTo(40, H); X.stroke();   // lề đỏ trái, mờ
+  X.fillStyle = "#14110e"; X.fillRect(0, TOP_Y, W, TOP_H);           // chỗ video (ffmpeg phủ lên)
+  X.fillStyle = "rgba(30,27,24,.08)"; X.fillRect(0, TOP_Y + TOP_H, W, 6);
+}
+// 1 dòng karaoke cho người học HSK 1. Anh chốt 22/11/2026 (tối): nghĩa từng từ NHỎ ở TRÊN chữ Hán, pinyin TO ở dưới chữ Hán
+// (chỗ trước đây là câu tiếng Anh), câu tiếng Anh nằm dưới pinyin. Ô mỗi chữ rộng theo pinyin để pinyin to mà không đè nhau.
+function line(ln, y, a, t) {
+  if (!ln || a <= 0) return;
+  let hz = 104, pf = 54;
+  X.font = `800 ${pf}px BVPX`;
+  let cw = ln.chars.map(c => Math.max(hz, X.measureText(c.p).width + 20));
+  const tot = cw.reduce((p, q) => p + q, 0), k0 = tot > MAXW ? MAXW / tot : 1;   // dòng quá rộng thì thu nhỏ đều cả chữ Hán lẫn pinyin
+  hz *= k0; pf *= k0; cw = cw.map(w => w * k0);
+  const W0 = cw.reduce((p, q) => p + q, 0), L0 = CX - W0 / 2, xs = []; let acc = L0;
+  for (const w of cw) { xs.push(acc + w / 2); acc += w; }
+  X.save(); X.globalAlpha = a; X.textAlign = "center";
+  ln.chars.forEach((c, i) => {
+    const x = xs[i], k = cl((t - c.s) / Math.max(0.08, c.e - c.s)), sung = t >= c.s;
+    if (k > 0 && k < 1) { X.fillStyle = HL; X.globalAlpha = a * 0.9; X.fillRect(x - hz / 2 + 2, y - hz * 0.3, (hz - 4) * ease(k), hz * 0.52); X.globalAlpha = a; }
+    X.font = `700 ${hz * 0.92}px ${HZ}`; X.fillStyle = sung ? INK : MUTED; X.textBaseline = "middle"; X.fillText(c.h, x, y);
+    X.font = `800 ${pf}px BVPX`; X.fillStyle = sung ? TONE[toneOf(c.p)] : MUTED; X.textBaseline = "top"; X.fillText(c.p, x, y + hz * 0.72);
+  });
+  // nghĩa từng từ: nhỏ, ở trên chữ Hán, gạch ngang ôm cụm chữ của từ
+  const gy = y - hz * 0.66;
+  for (const w of ln.words || []) {
+    const xa = xs[w.a] - cw[w.a] / 2 + 10, xb = xs[w.b - 1] + cw[w.b - 1] / 2 - 10, cx = (xa + xb) / 2, sung = t >= ln.chars[w.a].s;
+    X.strokeStyle = sung ? SOFT : MUTED; X.lineWidth = 2.5; X.lineCap = "round"; X.beginPath(); X.moveTo(xa, gy); X.lineTo(xb, gy); X.stroke();
+    let gf = 28; X.font = `800 ${gf}px BVPX`; const ww = X.measureText(w.en).width, room = xb - xa + 14; if (ww > room) gf = Math.max(19, gf * room / ww);
+    X.font = `800 ${gf}px BVPX`; X.fillStyle = sung ? SOFT : MUTED; X.textBaseline = "alphabetic"; X.fillText(w.en, cx, gy - 10);
+  }
+  if (ln.en) { X.font = `800 44px BVPX`; X.fillStyle = INK; X.textBaseline = "top"; wrap(ln.en, CX, y + hz * 0.72 + pf + 40, MAXW, 56); }
+  X.restore();
+}
+function wrap(s, x, y, w, lh) {
+  const ws = s.split(" "); let cur = "", yy = y;
+  for (const t of ws) { const nx = cur ? cur + " " + t : t; if (X.measureText(nx).width > w && cur) { X.fillText(cur, x, yy); cur = t; yy += lh; } else cur = nx; }
+  if (cur) X.fillText(cur, x, yy);
+}
+function title() {   // tên bài ngay dưới video, mờ (anh dặn 22/11/2026): "Song name: Nán Shān Nán · 南山南"
+  if (!L.song) return;
+  const y = TOP_Y + TOP_H + 64, a = "Song name:  ", b = (L.song_py || "") + "  ·  ";
+  X.save(); X.globalAlpha = 0.55; X.textBaseline = "middle"; X.textAlign = "left";
+  X.font = `800 30px BVPX`; const wa = X.measureText(a).width, wb = X.measureText(b).width;
+  X.font = `700 36px ${HZ}`; const wc = X.measureText(L.song).width, x = CX - (wa + wb + wc) / 2;
+  const full = wa + wb + wc, kz = Math.min(1, 860 / full);   // 20/12/2026: tên bài dài tràn mép trái → thu nhỏ cho vừa vùng an toàn
+  if (kz < 1) { X.save(); X.translate(CX, y); X.scale(kz, kz); X.translate(-CX, -y); }
+  X.font = `800 30px BVPX`; X.fillStyle = MUTED; X.fillText(a, x, y); X.fillStyle = SOFT; X.fillText(b, x + wa, y);
+  X.font = `700 36px ${HZ}`; X.fillText(L.song, x + wa + wb, y);
+  if (kz < 1) X.restore();
+  if (L.credit) {   // nhạc không phải của mình: ghi credit kênh gốc ngay dưới tên bài (anh dặn 23/11/2026)
+    X.font = `800 28px BVPX`; X.textAlign = "center"; X.fillStyle = MUTED;
+    const ca = "Credit:  ", wca = X.measureText(ca).width, wcb = X.measureText(L.credit).width, xc = CX - (wca + wcb) / 2;
+    X.textAlign = "left"; X.fillText(ca, xc, y + 46); X.fillStyle = SOFT; X.fillText(L.credit, xc + wca, y + 46);
+  }
+  X.restore();
+}
+// Watermark kênh góc dưới trái (chống copy): avatar tròn + tên kênh, nằm trên vùng app che (y > 1650).
+const WM = /*__WM__*/"";
+function mark() {
+  const im = document.getElementById("logo"), y = 1590, r = 30;
+  X.save(); X.globalAlpha = 0.8; let x = 60;
+  if (im && im.complete && im.naturalWidth) { X.save(); X.beginPath(); X.arc(x + r, y, r, 0, Math.PI * 2); X.clip(); X.drawImage(im, x, y - r, r * 2, r * 2); X.restore();
+    X.strokeStyle = "rgba(30,27,24,.25)"; X.lineWidth = 2; X.beginPath(); X.arc(x + r, y, r, 0, Math.PI * 2); X.stroke(); x += r * 2 + 14; }
+  X.font = `800 32px BVPX`; X.fillStyle = INK; X.textAlign = "left"; X.textBaseline = "middle"; X.fillText(WM, x, y + 1);
+  X.restore();
+}
+function drawAt(t) {
+  bg(); title(); mark();
+  const Ls = L.lines; let i = -1;
+  for (let k = 0; k < Ls.length; k++) if (t >= Ls[k].start - 0.3) i = k;
+  const yC = 1180;
+  if (i < 0) { line(Ls[0], yC, 0.4, -1); return; }   // trước câu đầu: hiện mờ câu sắp hát
+  const cur = Ls[i], prv = Ls[i - 1], k = ease(cl((t - (cur.start - 0.3)) / 0.28));
+  if (prv && k < 1) line(prv, yC - k * 40, 1 - k, t);   // câu cũ mờ đi, câu mới trượt lên
+  line(cur, yC + (1 - k) * 50, k, t);
+}
+drawAt(0);
+</script></body></html>

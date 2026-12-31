@@ -1,0 +1,30 @@
+/* Bộ đăng dùng chung (lib/PubKit.jsx). Tiền tố .pk4 */
+.pk4 { display: flex; flex-direction: column; gap: 10px; }
+.pk4 .ico { width: 17px; height: 17px; flex: none; }
+.pk4-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.pk4-tabs button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 9px 3px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); font-size: 12px; font-weight: 600; min-width: 0; }
+.pk4-tabs button b { font-size: 11px; }
+.pk4-tabs button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk4-tabs button.on { border-color: var(--accent, var(--lime)); color: var(--text); background: var(--v-panel); }
+.pk4-tabs button.off:not(.on) .ico { opacity: .45; }
+.pk4-tabs button.no:not(.on) { opacity: .45; }
+.pk4-tabs button.ok b { color: var(--v-ok); }
+.pk4-tabs button:focus-visible { outline: 2px solid var(--lime); outline-offset: 1px; }
+.pk4-act { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; }
+.pk4-act > :only-child { grid-column: 1 / -1; }
+.pk4 .pk4-act .btn { padding: 11px 6px; font-size: 12.5px; white-space: nowrap; min-width: 0; }
+.pk4 .pk4-act .btn.pk4-done { background: var(--v-ok-s); color: #fff; }
+.pk4-l { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.pk4-l em { font-style: normal; opacity: .7; margin-left: 4px; }
+.pk4-l em.bad { color: var(--v-bad); opacity: 1; }
+.pk4-l .btn, .pk4-r .btn { flex: 0 0 auto; padding: 4px 10px; font-size: 12px; }
+.pk4-v { background: var(--v-deep); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; user-select: text; max-height: 230px; overflow: auto; }
+.pk4 textarea, .pk4 input:not([type=checkbox]) { width: 100%; box-sizing: border-box; background: var(--v-deep); color: var(--text); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font: inherit; font-size: 13px; resize: vertical; margin-bottom: 6px; }
+.pk4-r, .pk4-o { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pk4-o { font-size: 12px; color: var(--muted); gap: 14px; }
+.pk4-o label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.pk4-o span { margin-left: auto; }
+.pk4-m { font-size: 12px; color: var(--muted); }
+.pk4-e { font-size: 12.5px; color: var(--v-bad); }
+.pk4-w { font-size: 12.5px; color: var(--v-warn); }
+.pk4-mk { border: 1px dashed var(--line); border-radius: 10px; padding: 16px; text-align: center; font-size: 13px; }

@@ -1,0 +1,106 @@
+/* Hộp quản lý dự án (shell/ProjectDlg.jsx) + trang Kho ý tưởng. Tách từ trang Dự án cũ 21/12/2026 */
+.pg-projects{--bg:var(--v-bg);--panel:var(--v-panel);--line:var(--v-line);--text:var(--v-text);--muted:var(--v-muted);--accent:var(--v-lime);--ok:var(--v-ok);--bad:var(--v-bad)}
+  .pg-projects *{box-sizing:border-box}
+  .pg-projects{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Be Vietnam Pro","Segoe UI",sans-serif}
+  .pg-projects header{position:sticky;top:0;z-index:10;background:color-mix(in srgb, var(--v-bg) 92%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 32px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .pg-projects .nav{display:flex;gap:2px;align-self:flex-end}
+  .pg-projects .nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:10px 14px 12px;cursor:pointer}
+  .pg-projects .nav button:hover{color:var(--text)}.pg-projects .nav button.on{color:var(--text);border-bottom-color:var(--accent)}
+  .pg-projects .nav button i{font-style:normal;font-size:11px;font-weight:700;background:var(--v-panel2);border-radius:99px;padding:1px 7px;margin-left:6px;color:var(--muted)}
+  .pg-projects .hlink{color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;margin-bottom:10px}.pg-projects .hlink:hover{color:var(--text);background:var(--v-panel2)}
+  .pg-projects .hlink.busy{color:var(--accent)}
+  .pg-projects .lead{padding:22px 32px 0;max-width:1400px}.pg-projects .lead h2{margin:0;font-size:20px;letter-spacing:-.01em}.pg-projects .lead p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .pg-projects .seg2{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.pg-projects .seg2 button{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;cursor:pointer}.pg-projects .seg2 button.on{background:var(--v-panel2);color:var(--text)}
+  /* kho nội dung */
+  .pg-projects #lib{padding:18px 32px 70px;max-width:1500px}
+  .pg-projects .lwrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+  .pg-projects .lnav{position:sticky;top:78px;display:flex;flex-direction:column;gap:2px}
+  .pg-projects .lnav button{background:none;border:0;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;text-align:left;padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;gap:8px;align-items:center}
+  .pg-projects .lnav button:hover{color:var(--text);background:var(--v-panel)}.pg-projects .lnav button.on{background:var(--v-panel2);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+  .pg-projects .lnav button i{font-style:normal;margin-left:auto;font-size:11px;color:var(--v-dim)}
+  .pg-projects .lnav hr{border:0;border-top:1px solid var(--line);margin:8px 0;width:100%}
+  .pg-projects .lc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:7px}
+  .pg-projects .lc.pk{border-color:var(--v-warn-l)}.pg-projects .lc h4{margin:0;font-size:14.5px;line-height:1.35}.pg-projects .lc p{margin:0;color:var(--v-soft);font-size:13px}
+  .pg-projects .lc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 9px;font-size:12px}.pg-projects .lc dt{color:var(--v-dim);white-space:nowrap}.pg-projects .lc dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
+  .pg-projects .lc dd.rpm{color:var(--ok);font-weight:700}.pg-projects .lc dt{max-width:96px;white-space:normal}
+  .pg-projects .lc dd a,.pg-projects .lc h4 a{color:var(--v-sky);text-decoration:none}.pg-projects .lc dd a:hover,.pg-projects .lc h4 a:hover{text-decoration:underline}
+  .pg-projects .lc .ft{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:4px}
+  .pg-projects .lc select{font-size:12px;padding:4px 8px;border-radius:7px;max-width:100%}.pg-projects .lc select.set{border-color:var(--accent);color:var(--accent)}
+  .pg-projects .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  @media (max-width:900px){.pg-projects .lwrap{grid-template-columns:1fr}.pg-projects .lnav{position:static;flex-direction:row;flex-wrap:wrap}.pg-projects .lnav hr{display:none}}
+  /* tài nguyên */
+  .pg-projects #res{padding:18px 32px 70px;max-width:1400px}
+  .pg-projects .rbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.pg-projects .rbar input{flex:1;min-width:220px;max-width:420px}
+  .pg-projects .rchip{background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}.pg-projects .rchip.on{background:var(--accent);border-color:var(--accent);color:var(--v-ink)}
+  .pg-projects .rg{margin-top:22px}.pg-projects .rg h3{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:800}
+  .pg-projects .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .pg-projects .rc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--text);position:relative}
+  .pg-projects .rc:hover{border-color:var(--v-line2)}.pg-projects .rc b{font-size:15px}.pg-projects .rc span{color:var(--muted);font-size:13px;flex:1}.pg-projects .rc small{color:var(--v-dim);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pg-projects .rc .cp{position:absolute;top:9px;right:9px;background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:7px;font:inherit;font-size:11.5px;padding:2px 8px;cursor:pointer;opacity:0}.pg-projects .rc:hover .cp{opacity:1}.pg-projects .rc .cp:hover{color:var(--text);border-color:var(--accent)}
+  .pg-projects .rnote{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:13px}.pg-projects .rnote h4{margin:0 0 6px;font-size:13.5px}.pg-projects .rnote li{margin:3px 0}.pg-projects .rnote ul{margin:0;padding-left:18px}.pg-projects .rnote p{margin:4px 0;color:var(--muted)}
+  .pg-projects h1{font-size:24px;margin:0;letter-spacing:-.02em} .pg-projects h1 b{color:var(--accent)}
+  .pg-projects .meta{color:var(--muted);font-size:12px}
+  .pg-projects .btn{background:var(--accent);color:var(--v-ink);border:0;border-radius:8px;padding:7px 13px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;font-size:13px}
+  .pg-projects .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .pg-projects .btn.ghost:hover{border-color:var(--accent)}
+  .pg-projects .btn.bad{background:transparent;color:var(--bad);border:1px solid var(--v-bad-l)}
+  .pg-projects .btn:disabled{opacity:.4;cursor:not-allowed}
+  /* hộp thoại */
+  .pg-projects .dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+  .pg-projects .dlg.open{display:flex}
+  .pg-projects .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+  .pg-projects .box.wide{width:min(1100px,100%);height:88vh}
+  .pg-projects .box h2{margin:0;font-size:18px;display:flex;align-items:center;gap:10px}
+  .pg-projects .box h2 .x{margin-left:auto;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+  .pg-projects label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+  .pg-projects input,.pg-projects textarea,.pg-projects select{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px}
+  .pg-projects input:focus,.pg-projects textarea:focus,.pg-projects select:focus{outline:none;border-color:var(--accent)}
+  .pg-projects .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .pg-projects .row>label{flex:1;min-width:140px}
+  .pg-projects .err{color:var(--bad);font-size:13px;min-height:1em}
+  .pg-projects .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+  .pg-projects .tabs button{background:none;border:0;color:var(--muted);font:inherit;font-weight:700;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent}
+  .pg-projects .tabs button.on{color:var(--text);border-bottom-color:var(--accent)}
+  .pg-projects .pane{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+  .pg-projects .pane[hidden]{display:none}
+  .pg-projects [hidden]{display:none!important}
+  .pg-projects .sec{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid rgba(255,255,255,.08);border-radius:12px}
+  .pg-projects .sec h3{margin:0;font-size:13px;color:var(--v-text);font-weight:700}.pg-projects .sec h3 span{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+  .pg-projects .btn.ghost{background:transparent;color:var(--v-text);border:1px solid rgba(255,255,255,.25)}
+  .pg-projects .ed{flex:1;min-height:0;display:grid;grid-template-columns:220px 1fr;gap:12px}
+  .pg-projects .flist{overflow:auto;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);padding-right:8px}
+  .pg-projects .flist button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-align:left;padding:6px 8px;border-radius:6px;cursor:pointer}
+  .pg-projects .flist button.on{background:var(--v-panel2);color:var(--text)}
+  .pg-projects .flist .grp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--v-dim);padding:8px 8px 2px}
+  .pg-projects .ed textarea{width:100%;height:100%;resize:none;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+  .pg-projects .edw{display:flex;flex-direction:column;gap:8px;min-height:0}
+  @media (max-width:700px){.pg-projects header,.pg-projects main{padding-left:16px;padding-right:16px}.pg-projects main{grid-template-columns:1fr}.pg-projects .ed{grid-template-columns:1fr}.pg-projects .flist{border-right:0;max-height:140px}}
+  .pg-projects .hint{font-size:12px;color:var(--muted,var(--v-muted));margin-top:4px}
+.pg-projects .modes{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}.pg-projects .modes label{display:inline-flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;flex:none;width:auto}.pg-projects .modes input{width:auto;margin:0}
+.pg-projects .mds{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}.pg-projects .mds span{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--v-panel2);color:var(--v-soft);white-space:nowrap}
+/* trang React: trang chiếm ít nhất cả màn (nền tối như body cũ) */
+.pg-projects{min-height:100vh}
+.pg-projects .px-hd{padding:14px 32px 0;align-items:flex-end}
+.pg-projects .px-hd h1{margin:0 6px 12px 0;font-size:22px;letter-spacing:-.02em}
+.pg-projects .px-hd .nav button{white-space:nowrap}
+@media (max-width:760px){.pg-projects .px-hd{padding-left:16px;padding-right:16px}.pg-projects .px-hd .nav button{padding:10px 8px 12px}}
+/* hộp quản lý dự án mở từ thanh bên: chỉ là lớp nổi, không chiếm chỗ trang */
+.pg-projects.pj-host{min-height:0;background:none}
+.pg-projects.pj-host .dlg{z-index:1000}
+.pg-projects .bin h3{margin:6px 0 2px;font-size:12px;color:var(--muted);font-weight:600}
+.pg-projects .bin>div{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.pg-projects .bin>div span{flex:1;min-width:0}
+.pg-projects .bin small{display:block;color:var(--muted);font-size:12px}
+/* hộp Dự án mới (25/12/2026). Tên class riêng pjn-*: đừng đặt tên chung như .pick, CSS của shell sẽ đè */
+.pg-projects .pjn{width:min(460px,100%);padding:20px 22px;gap:16px}
+.pg-projects .pjn label,.pg-projects .pjn legend{font-size:13px;color:var(--v-soft);gap:6px}
+.pg-projects .pjn input,.pg-projects .pjn select{width:100%;height:40px;font-size:14px}
+.pg-projects .pjn small{font-size:12px;color:var(--muted)}
+.pg-projects .pjn fieldset{border:0;margin:0;padding:0;min-width:0}.pg-projects .pjn legend{padding:0;margin-bottom:6px}
+.pg-projects .pjn-k{display:flex;flex-wrap:wrap;gap:8px}
+.pg-projects .pjn-k button{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--v-soft);font:inherit;font-size:13.5px;cursor:pointer}
+.pg-projects .pjn-k button:hover{border-color:var(--v-line2);color:var(--text)}
+.pg-projects .pjn-k button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.pg-projects .pjn :is(button,select,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pg-projects .pjn-f{display:flex;justify-content:flex-end;gap:10px;margin-top:2px}.pg-projects .pjn-f .btn{height:38px;padding:0 16px}
+@media (max-width:760px){.pg-projects .pjn input,.pg-projects .pjn select{font-size:16px}.pg-projects .pjn-k button{height:42px}.pg-projects .pjn-f .btn{height:44px;flex:1}}

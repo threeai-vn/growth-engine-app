@@ -1,0 +1,2 @@
+# Mỗi dòng 1 link kênh tham khảo (Trang Facebook, kênh YouTube, TikTok, Instagram). Dòng bắt đầu bằng # được bỏ qua.
+# Lệnh ./radar không kèm link sẽ quét danh sách này. Kênh tham khảo của từng dự án nằm ở projects/<dự án>/competitors.txt.

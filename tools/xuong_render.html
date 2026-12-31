@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>xuong</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}</style></head><body>
+<div id="t"></div>
+<script src="xuong_draw.js"></script>
+<script>
+// Khung 1280×720 để Chrome headless chụp ra PNG (tools/thumb_make.py): ?p=<dự án>&e=<bìa>&c=<concept>
+// Vẽ bằng ĐÚNG xuong_draw.js như trang sửa. Xong (font + ảnh mặt đã giải mã) thì title = "ready", body[data-ready].
+const q = new URLSearchParams(location.search);
+fetch(`/api/thumbstudio?p=${encodeURIComponent(q.get("p"))}&e=${encodeURIComponent(q.get("e"))}`, { cache: "no-store" }).then(r => r.json()).then(async d => {
+  const set = q.get("s") && (d.sets || []).find(x => x.id === q.get("s"));   // bộ A/B: vẽ bản đã chốt lúc lưu
+  const c = (q.get("s") ? ((set || {}).v || []).map(v => v.c) : (d.concepts || {}).concepts || []).find(x => x.id === q.get("c"));
+  if (!c) { document.title = "missing"; return; }
+  const el = document.getElementById("t");
+  await document.fonts.load("900 100px XuongLexend");   // phải có font trước khi vẽ: khuôn frame đo chữ thật để co cho vừa
+  mountXuong(el, c, d.faces || [], "/" + d.base, (window.xuongDims ? xuongDims(c) : [1280])[0]);   // bìa reel 1080×1920
+  await document.fonts.load("900 100px XuongLexend");
+  await document.fonts.ready;
+  await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+  document.body.dataset.ready = "1"; document.title = "ready";
+});
+</script></body></html>

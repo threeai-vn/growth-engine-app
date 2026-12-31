@@ -1,0 +1,35 @@
+/* Chép từ tools/patterns.html (22/11/2026), mọi selector thêm tiền tố .pg-patterns để không đè trang khác. */
+.pg-patterns{--bg:var(--v-bg);--panel:var(--v-panel);--line:var(--v-line);--text:var(--v-text);--muted:var(--v-muted);--accent:var(--v-lime);--hot:var(--v-warn)}
+  .pg-patterns *{box-sizing:border-box}
+  .pg-patterns{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Be Vietnam Pro","Segoe UI",sans-serif}
+  .pg-patterns header{position:sticky;top:0;z-index:5;background:color-mix(in srgb, var(--v-bg) 94%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+  .pg-patterns h1{font-size:20px;margin:0;letter-spacing:-.02em} .pg-patterns h1 b{color:var(--accent)}
+  .pg-patterns header a{color:var(--muted);font-size:13px;text-decoration:none} .pg-patterns header a:hover{color:var(--text)}
+  .pg-patterns .meta{color:var(--muted);font-size:12px}
+  .pg-patterns main{padding:18px 20px 60px;display:grid;gap:18px;grid-template-columns:repeat(12,1fr)}
+  .pg-patterns .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+  .pg-patterns .w12{grid-column:span 12}.pg-patterns .w6{grid-column:span 6}.pg-patterns .w4{grid-column:span 4}
+  .pg-patterns h2{font-size:15px;margin:0 0 4px}
+  .pg-patterns .sub{color:var(--muted);font-size:12px;margin-bottom:12px}
+  .pg-patterns .cloud{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:center;padding:10px 0 4px}
+  .pg-patterns .cloud span{cursor:pointer;font-weight:800;letter-spacing:-.01em;line-height:1.1;transition:opacity .15s}
+  .pg-patterns .cloud span:hover{opacity:.7}
+  .pg-patterns .cloud span.on{text-decoration:underline;text-underline-offset:5px}
+  .pg-patterns .rank{width:100%;border-collapse:collapse;font-size:13px}
+  .pg-patterns .rank td,.pg-patterns .rank th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  .pg-patterns .rank th{color:var(--muted);font-weight:500;font-size:12px}
+  .pg-patterns .rank td.num,.pg-patterns .rank th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pg-patterns .rank tr{cursor:pointer} .pg-patterns .rank tr:hover td{background:var(--v-panel2)}
+  .pg-patterns .rank td.kw{white-space:normal;font-weight:600}
+  .pg-patterns .barc{position:relative;min-width:90px}
+  .pg-patterns .barc i{position:absolute;left:0;top:50%;height:6px;transform:translateY(-50%);background:var(--accent);border-radius:3px;opacity:.85}
+  .pg-patterns .best{display:inline-block;font-size:10px;font-weight:800;background:var(--v-lime);color:var(--v-ink);border-radius:4px;padding:1px 5px;margin-left:6px}
+  .pg-patterns .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .pg-patterns .vd{background:var(--v-bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:11px;color:var(--muted);text-decoration:none}
+  .pg-patterns .vd .im{aspect-ratio:9/16;background:#000 center/cover}
+  .pg-patterns .vd div.t{padding:6px 8px;display:flex;flex-direction:column;gap:2px}
+  .pg-patterns .vd b{color:var(--text);font-size:12px}
+  .pg-patterns .note{grid-column:span 12;background:var(--v-warn-bg);border:1px solid var(--v-warn-l);color:var(--v-warn);border-radius:10px;padding:10px 14px;font-size:13px}
+  .pg-patterns .empty{grid-column:span 12;color:var(--muted);text-align:center;padding:60px 20px}
+  .pg-patterns .filter{color:var(--accent);font-size:13px;margin-left:8px;cursor:pointer}
+  @media (max-width:900px){.pg-patterns .w6,.pg-patterns .w4{grid-column:span 12}.pg-patterns main,.pg-patterns header{padding-left:16px;padding-right:16px}}

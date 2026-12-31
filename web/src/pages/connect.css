@@ -1,0 +1,55 @@
+/* CSS chuyển nguyên từ connect.html (22/11/2026), mọi selector có tiền tố .pg-connect */
+.pg-connect{--bg:var(--v-bg);--panel:var(--v-panel);--line:var(--v-line);--text:var(--v-text);--muted:var(--v-muted);--accent:var(--v-lime);--ok:var(--v-ok);--bad:var(--v-bad);--blue:var(--v-vi-t)}
+  .pg-connect *{box-sizing:border-box}
+  .pg-connect{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Be Vietnam Pro","Segoe UI",sans-serif}
+  .pg-connect header{padding:28px 32px 8px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .pg-connect h1{font-size:24px;margin:0;letter-spacing:-.02em} .pg-connect h1 b{color:var(--accent)}
+  .pg-connect a{color:inherit}
+  .pg-connect .meta{color:var(--muted);font-size:12px}
+  .pg-connect .live{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .pg-connect .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+  .pg-connect .dot.off{background:var(--bad)}
+  .pg-connect main{padding:14px 32px 60px;max-width:1200px;display:flex;flex-direction:column;gap:24px}
+  .pg-connect .note{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:13px}
+  .pg-connect .note b{color:var(--text)} .pg-connect .note.bad{border-color:var(--v-bad-l)} .pg-connect .note code{background:var(--v-deep);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--text);font-size:12px}
+  .pg-connect h2{font-size:15px;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
+  .pg-connect h2 span{font-weight:400;color:var(--muted);font-size:12px}
+  .pg-connect .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .pg-connect .app{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .pg-connect .app.on{border-color:var(--v-ok-l)}
+  .pg-connect .top{display:flex;align-items:center;gap:8px}
+  .pg-connect .name{font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .pg-connect .use{color:var(--muted);font-size:13px;min-height:2.6em}
+  .pg-connect .st{margin-left:auto;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pg-connect .st.ok{color:var(--ok);border-color:var(--v-ok-l)} .pg-connect .st.wait{color:var(--accent);border-color:var(--v-warn-l)} .pg-connect .st.bad{color:var(--bad);border-color:var(--v-bad-l)}
+  .pg-connect .accs{display:flex;flex-direction:column;gap:4px}
+  .pg-connect .acc{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+  .pg-connect .pages{margin:8px 0 2px;padding:8px 10px;border:1px solid var(--v-line);border-radius:8px;font-size:12.5px}.pg-connect .pages .ph{font-weight:700;margin-bottom:4px;display:flex;gap:6px}
+  .pg-connect .pages .ph a{color:var(--muted);text-decoration:none}.pg-connect .pages .pg{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-top:1px solid var(--v-line)}
+  .pg-connect .pages .pg span{flex:1}.pg-connect .pages .pg em{font-style:normal;color:var(--muted);font-size:11.5px}.pg-connect .pages .pg em.u{color:var(--v-ok)}.pg-connect .pages .meta{color:var(--muted);font-size:11.5px;margin-top:4px}
+  .pg-connect .acc .off{margin-left:auto;background:none;border:1px solid var(--v-line2);color:var(--muted);border-radius:6px;padding:2px 8px;font:inherit;font-size:11.5px;cursor:pointer}
+  .pg-connect .acc .off:hover{border-color:var(--v-bad-l);color:var(--v-bad)}.pg-connect .acc .off.sure{border-color:var(--v-bad);background:var(--v-bad-bg);color:var(--v-bad);font-weight:700}
+  .pg-connect .acc b{color:var(--text);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pg-connect .x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:0 2px}
+  .pg-connect .x:hover{color:var(--bad)}
+  .pg-connect .linkbtn{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-size:13px;padding:0;text-decoration:underline}
+  .pg-connect .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
+  .pg-connect .btn{background:var(--accent);color:var(--v-ink);border:0;border-radius:8px;padding:7px 13px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;font-size:13px}
+  .pg-connect .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .pg-connect .btn.ghost:hover{border-color:var(--accent)}
+  .pg-connect .btn:disabled{opacity:.45;cursor:not-allowed}
+  .pg-connect input{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;min-width:0}
+  .pg-connect input:focus{outline:none;border-color:var(--accent)}
+  .pg-connect .alias{flex:1;min-width:120px}
+  .pg-connect .msg{font-size:12px;color:var(--muted);min-height:1.2em;overflow-wrap:anywhere}
+  .pg-connect .msg.bad{color:var(--bad)} .pg-connect .msg a{color:var(--accent)}
+  .pg-connect .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  @media(max-width:640px){.pg-connect header{padding:20px 16px 6px}.pg-connect main{padding:12px 16px 50px}}
+  /* Dự án đăng vào đâu (connect/Noi.jsx) */
+  .pg-connect .noi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 16px 10px}
+  .pg-connect .nh,.pg-connect .nr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:12px;align-items:center}
+  .pg-connect .nh{padding:8px 0;color:var(--muted);font-size:12px}.pg-connect .nr{padding:6px 0;border-top:1px solid var(--line)}
+  .pg-connect .nr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .pg-connect .nr select{width:100%;min-width:0;height:36px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;text-overflow:ellipsis}
+  .pg-connect .nr select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  @media(max-width:640px){.pg-connect .nh{display:none}.pg-connect .nr{grid-template-columns:1fr 1fr;gap:8px;padding:10px 0}.pg-connect .nr b{grid-column:1/-1}}

@@ -1,0 +1,7 @@
+{
+  "name": "growth-engine",
+  "version": "0.2.0",
+  "description": "Turn one idea into a video people watch: pick the right topic, write the script and caption, then learn from real channel data. Works in Vietnamese and English.",
+  "author": { "name": "ThreeAI" },
+  "keywords": ["youtube", "content", "script", "topic", "vietnamese"]
+}

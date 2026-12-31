@@ -1,0 +1,12 @@
+{
+  "name": "growth-engine",
+  "owner": { "name": "ThreeAI" },
+  "metadata": { "description": "Content skills for creators and small teams." },
+  "plugins": [
+    {
+      "name": "growth-engine",
+      "source": "./",
+      "description": "Pick topics, write scripts and check them against real channel data."
+    }
+  ]
+}
