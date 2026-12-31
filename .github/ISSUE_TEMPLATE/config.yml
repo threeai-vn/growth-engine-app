@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Hỏi cách dùng
+    url: https://github.com/threeai-vn/growth-engine-app/discussions
+    about: Câu hỏi, chia sẻ, ý tưởng còn mơ hồ
+  - name: Báo lỗ hổng bảo mật
+    url: https://github.com/threeai-vn/growth-engine-app/security/advisories/new
+    about: Báo riêng cho người quản trị, đừng mở issue công khai
