@@ -1,0 +1,18 @@
+name: Xin phép dùng thương mại
+description: Dùng cho công ty, bán hàng, hoặc làm cho khách
+labels: [commercial-license]
+body:
+  - type: markdown
+    attributes:
+      value: Issue là công khai. Chỉ ghi điều bạn sẵn lòng cho mọi người đọc; giá và hợp đồng sẽ trao đổi riêng.
+  - type: input
+    id: who
+    attributes:
+      label: Bạn hoặc tổ chức của bạn
+    validations: { required: true }
+  - type: textarea
+    id: use
+    attributes:
+      label: Định dùng vào việc gì
+      placeholder: Mấy người dùng, làm nội dung cho kênh nào, cho mình hay cho khách
+    validations: { required: true }

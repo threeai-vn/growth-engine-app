@@ -844,12 +844,14 @@ def run(kind: str, pid: str, ep: str) -> None:
         if kind in ("podvoice", "podscene", "podfix"):
             _film(pid, ep)
     except Exception as ex:
+        err = str(ex)
+
         def fn(e):
             if kind == "podrender":
                 e["state"] = "error"
-            _log(e, "error", f"{kind}: {str(ex)[:300]}")
+            _log(e, "error", f"{kind}: {err[:300]}")
         _edit(pid, ep, fn)
-        _job(pid, ep, kind="", msg="Lỗi: " + str(ex)[:200], prog=0, error=str(ex)[:400])
+        _job(pid, ep, kind="", msg="Lỗi: " + err[:200], prog=0, error=err[:400])
         raise
 
 

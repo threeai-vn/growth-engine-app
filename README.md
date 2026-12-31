@@ -7,6 +7,7 @@
 Tìm ý, viết kịch bản, lồng tiếng, dựng video, làm ảnh, hẹn giờ và đọc số.<br>
 Tất cả trong một khung chat, chạy trên máy Mac của bạn.
 
+[![CI](https://github.com/threeai-vn/growth-engine-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/threeai-vn/growth-engine-app/actions/workflows/ci.yml)
 ![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111?logo=apple)
 ![Claude Code](https://img.shields.io/badge/AI-Claude%20Code-d97757)
 [![License](https://img.shields.io/badge/license-ch%E1%BB%89%20d%C3%B9ng%20c%C3%A1%20nh%C3%A2n-4527d9)](LICENSE)
@@ -29,6 +30,7 @@ Tất cả trong một khung chat, chạy trên máy Mac của bạn.
 [Dữ liệu và quyền](#dữ-liệu-và-quyền-trên-máy) ·
 [Cập nhật, tắt, gỡ](#cập-nhật-tắt-gỡ) ·
 [Khi gặp lỗi](#khi-gặp-lỗi) ·
+[Đóng góp](#đóng-góp) ·
 [Giấy phép](#giấy-phép)
 
 ## Làm được gì
@@ -206,7 +208,9 @@ Gỡ hẳn: tắt app, xoá `~/Library/LaunchAgents/com.growthengine.serve.plist
 
 Nhật ký nằm ở `~/Library/Logs/growth-engine-serve.log`. Trước khi gửi nhật ký hay ảnh chụp lên issue, che thông tin riêng của bạn.
 
-## Muốn sửa mã
+## Đóng góp
+
+Hỏi cách dùng ở [Discussions](https://github.com/threeai-vn/growth-engine-app/discussions), báo lỗi và đề xuất ở [Issues](https://github.com/threeai-vn/growth-engine-app/issues/new/choose), báo lỗ hổng theo [SECURITY.md](SECURITY.md). Gửi mã thì đọc [CONTRIBUTING.md](CONTRIBUTING.md) trước; mọi người cư xử theo [quy tắc ứng xử](CODE_OF_CONDUCT.md).
 
 Máy chủ là Python (`radar.py`, `tools/`), giao diện là React và Vite (`web/`), video dựng bằng Remotion (`remotion/`). Bắt đầu từ [docs/SUA-MA.md](docs/SUA-MA.md).
 
@@ -220,7 +224,7 @@ Growth Engine phát hành theo **[Growth Engine Personal Use License 1.0](LICENS
 | Đọc và sửa mã để học, để hợp ý mình | Làm nội dung để bán hàng, quảng cáo |
 | Chia sẻ miễn phí, giữ nguyên giấy phép | Làm dịch vụ cho khách, bán lại, cho thuê |
 
-Nội dung bạn tạo ra là của bạn. Cần dùng thương mại thì [mở issue](https://github.com/threeai-vn/growth-engine-app/issues) để liên hệ ThreeAI. Bảng trên chỉ tóm tắt; bản đầy đủ trong [LICENSE](LICENSE) mới có hiệu lực.
+Nội dung bạn tạo ra là của bạn. Cần dùng thương mại thì [gửi yêu cầu](https://github.com/threeai-vn/growth-engine-app/issues/new?template=commercial-license.yml) cho ThreeAI. Bảng trên chỉ tóm tắt; bản đầy đủ trong [LICENSE](LICENSE) mới có hiệu lực.
 
 Thư viện, phông, model AI và dịch vụ của bên khác theo giấy phép riêng của họ: [THIRD_PARTY.md](THIRD_PARTY.md).
 
