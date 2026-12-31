@@ -1,0 +1,14 @@
+changelog:
+  exclude:
+    labels: [duplicate, invalid, question, wontfix]
+  categories:
+    - title: Tính năng mới
+      labels: [enhancement]
+    - title: Sửa lỗi
+      labels: [bug]
+    - title: Tài liệu
+      labels: [documentation]
+    - title: Thư viện
+      labels: [dependencies]
+    - title: Khác
+      labels: ["*"]

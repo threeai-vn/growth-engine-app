@@ -1,0 +1,52 @@
+name: Báo lỗi
+description: App chạy sai hoặc không chạy
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: Issue là công khai. Che khoá API, cookie, tên và dữ liệu riêng trong ảnh và nhật ký trước khi gửi.
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra
+      description: Bạn chờ đợi điều gì, và thấy gì. Kéo ảnh chụp vào đây được.
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước làm lại
+      placeholder: |
+        1. Mở trang ...
+        2. Bấm ...
+    validations: { required: true }
+  - type: dropdown
+    id: area
+    attributes:
+      label: Ở phần nào
+      options:
+        - Cài đặt, trang Bắt đầu
+        - Chat, skill
+        - Ảnh, ảnh bìa
+        - Video, giọng đọc
+        - Duyệt, lịch, đăng bài
+        - Bàn live
+        - Khác
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản
+      description: Kết quả của `git -C ~/growth-engine rev-parse --short HEAD`
+    validations: { required: true }
+  - type: input
+    id: machine
+    attributes:
+      label: Máy
+      placeholder: MacBook Air M2, RAM 16 GB, macOS 26.1
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Nhật ký
+      description: Vài chục dòng cuối của `~/Library/Logs/growth-engine-serve.log`, đã che thông tin riêng
+      render: text
