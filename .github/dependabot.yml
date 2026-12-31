@@ -9,6 +9,10 @@ updates:
   - package-ecosystem: npm
     directory: /web
     schedule: { interval: monthly }
+    # Major upgrades are done by hand. Security updates are not affected.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       web:
         patterns: ["*"]
@@ -17,6 +21,9 @@ updates:
   - package-ecosystem: npm
     directory: /remotion
     schedule: { interval: monthly }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       # Remotion requires every one of its packages to be on the same version.
       remotion: { patterns: [remotion, "@remotion/*"] }

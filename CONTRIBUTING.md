@@ -22,7 +22,7 @@ Sửa lỗi nhỏ, lỗi chính tả thì gửi thẳng pull request. Tính năn
 
 | Sửa ở | Lệnh |
 |---|---|
-| `web/` | `npm ci --prefix web && npm run build --prefix web` |
+| `web/` | `npm ci --prefix web && npm ci --prefix remotion && npm run build --prefix web` |
 | `remotion/` | `npm ci --prefix remotion && npm run lint --prefix remotion` |
 | `radar.py`, `tools/`, `growth-engine/` | `uvx ruff@0.14.10 check --select E9,F63,F7,F82 radar.py tools growth-engine` |
 | `Cài Growth Engine.command` | `zsh -n "Cài Growth Engine.command"` |
